@@ -33,9 +33,11 @@ nav.back a{color:var(--acc);text-decoration:none;font-weight:600}
 .pbar i{display:block;height:100%;background:var(--acc);width:0}
 
 /* 向量帽：CSS 疊加，跨平台不破圖 */
-.hat{display:inline-block;position:relative;font-style:normal}
-.hat:after{content:"\0302";position:absolute;left:50%;top:-0.72em;transform:translateX(-50%);
-  font-size:1em;line-height:1;pointer-events:none}
+/* 向量帽：CSS 疊加（不斷行、跨平台） */
+.hat{display:inline-block;position:relative;font-style:normal;white-space:nowrap;
+  font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif}
+.hat:after{content:"\0302";position:absolute;left:0;right:0;top:-0.78em;text-align:center;
+  font-size:0.9em;line-height:1;pointer-events:none}
 
 .qcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:13px;
   padding:20px 22px;margin-top:20px;display:none}

@@ -121,7 +121,7 @@ hero = f"""
       每題都有「<b>這題在考什麼</b>」和每一步的「<b>為什麼</b>」，數學不熟就先讀那兩行。
     </div>
     <a class="dl" href="sheet.pdf" target="_blank" rel="noopener">
-      <b>考前兩頁 A4</b>　中英翻譯 28 條 ＋ 押題 5 題（依出現機率排序）　↓ 下載 PDF
+      <b>考前兩頁 A4</b>　中英翻譯 28 條 ＋ 押題 9 題（依上屆考古規律排序）　↓ 下載 PDF
     </a>
   </div>
 </div>
@@ -170,14 +170,22 @@ probs += '<div class="prog"><span id="ptxt">已自測 0 / %d</span><span class="
 probs += '<div class="chips"><button class="chip on" data-f="all">全部 %d</button>' % TOTAL
 for sec in ["4-2", "4-3", "4-4", "4-5", "4-6"]:
     probs += f'<button class="chip" data-f="{sec}">§{sec}　{SEC_NAME[sec]} {SEC_CNT.get(sec,0)}</button>'
-probs += '</div><div class="probs">'
+probs += '<button class="chip" data-f="pick">★ 押題 9</button>'
+probs += '</div><p class="picknote"><b>押 1~5</b>＝第一輪（每節一題，優先練到反射）　<b>二輪 6~9</b>＝老師同節常出兩題（上屆 2-6 出三題、3-1 出五題）</p><div class="probs">'
 
 for p in C.P:
     tag = p["tag"]
-    probs += f'<article class="p" id="p{p["no"].replace(".","")}" data-sec="{p["sec"]}">'
+    _pk = f' data-pick="{p["pick"]}"' if p.get("pick") else ""
+    probs += f'<article class="p" id="p{p["no"].replace(".","")}" data-sec="{p["sec"]}"{_pk}>'
     probs += '<div class="ph">'
     probs += f'<span class="no">{p["no"]}</span><span class="sec">§{p["sec"]}</span>'
     probs += f'<span class="tag">{tag}</span>'
+    if p.get("pick"):
+        n = int(p["pick"])
+        if n <= 5:
+            probs += f'<span class="pickpk">押 {n}</span>'
+        else:
+            probs += f'<span class="pickpk r2">二輪 {n}</span>'
     probs += '<span class="sp"></span><button class="btn rv">看答案</button></div>'
     if p.get("en"):
         probs += f'<div class="qen"><span class="endlab">ORIGINAL · EN</span>{p["en"]}</div>'
@@ -294,7 +302,8 @@ foot = f"""
       ch.classList.add('on');
       var f=ch.dataset.f;
       cards.forEach(function(c){{
-        c.style.display=(f==='all'||c.dataset.sec===f)?'':'none';
+        var show=(f==='all')||(f==='pick'?!!c.dataset.pick:c.dataset.sec===f);
+        c.style.display=show?'':'none';
       }});
     }});
   }});

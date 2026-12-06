@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>電磁學 Ch.4 考前兩頁（翻譯＋押題）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9e7e1;font-family:"Microsoft JhengHei","PingFang TC",sans-serif;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;color:#15171c}
+.a4{width:210mm;height:297mm;padding:9mm 10mm 7mm;background:#fff;margin:0 auto 6mm;
+  display:flex;flex-direction:column;overflow:hidden}
+.shead{display:flex;align-items:flex-end;gap:10px;border-bottom:2px solid #0d6b64;padding-bottom:3mm;margin-bottom:4mm}
+.shead h1{font-size:15pt;letter-spacing:.02em}
+.shead .meta{margin-left:auto;text-align:right;font-size:7.6pt;color:#555;line-height:1.5}
+.tagline{font-size:8pt;color:#0d6b64;font-weight:700;letter-spacing:.12em}
+h2.sec{font-size:9.6pt;color:#0d6b64;letter-spacing:.06em;margin:0 0 2mm;
+  display:flex;align-items:center;gap:6px}
+h2.sec:after{content:"";flex:1;height:1px;background:#d8d3c7}
+h2.sec em{font-style:normal;font-size:7.4pt;color:#888;font-weight:400;letter-spacing:0}
+
+/* 翻譯表 */
+.tcols{column-count:2;column-gap:6mm;font-size:8.2pt;line-height:1.55}
+.trow{display:flex;gap:4px;padding:0.68mm 0;border-bottom:.5px dotted #ddd;break-inside:avoid}
+.trow b{font-weight:400;font-family:Cambria,Georgia,serif;font-size:8.6pt;color:#1b1b1f;flex:1}
+.trow span{color:#0d6b64;flex:1;text-align:right;font-weight:600}
+.note{font-size:7.3pt;color:#666;margin-top:2mm;line-height:1.5}
+.note b{color:#a4501a}
+
+/* 題目卡 */
+.q{border:1px solid #d8d3c7;border-radius:2mm;padding:2.2mm 2.8mm;margin-bottom:2.4mm;break-inside:avoid}
+.qh{display:flex;align-items:baseline;gap:5px;margin-bottom:1.2mm}
+.rk{background:#0d6b64;color:#fff;font-size:7.2pt;font-weight:800;border-radius:1.2mm;padding:.4mm 1.6mm}
+.qh .no{font-family:Cambria,Georgia,serif;font-size:11.5pt;font-weight:700;color:#0d6b64}
+.qh .ti{font-size:9pt;font-weight:700}
+.qh .sc{font-size:7pt;color:#888;margin-left:auto}
+.why{font-size:7.8pt;color:#555;line-height:1.45;margin-bottom:1.1mm}
+.core{font-family:Cambria,Georgia,serif;font-size:8.6pt;background:#f2f6f5;border-left:2px solid #0d6b64;
+  padding:1mm 2mm;margin-bottom:1.1mm;line-height:1.45}
+ol{list-style:none;counter-reset:s}
+ol li{position:relative;padding-left:4.6mm;font-size:8.1pt;line-height:1.5;margin-bottom:.3mm;
+  font-family:Cambria,Georgia,serif}
+ol li:before{counter-increment:s;content:"①②③④⑤";position:absolute;left:0;color:#0d6b64;font-size:8pt}
+ol li:nth-child(1):before{content:"①"}ol li:nth-child(2):before{content:"②"}
+ol li:nth-child(3):before{content:"③"}ol li:nth-child(4):before{content:"④"}
+.ans{display:flex;gap:2mm;align-items:baseline;margin-top:1.4mm;background:#0d6b64;color:#fff;
+  border-radius:1.2mm;padding:1.2mm 2mm;font-size:8.6pt;font-family:Cambria,Georgia,serif}
+.ans b{font-family:"Microsoft JhengHei",sans-serif;font-size:7pt;letter-spacing:.1em;opacity:.85}
+.trap{font-size:7.4pt;color:#a4501a;margin-top:1.2mm;line-height:1.45}
+.trap:before{content:"⚠ ";font-weight:700}
+
+.side{display:flex;gap:3mm;margin-top:3mm}
+.strip{display:flex;gap:3mm;border-top:1px solid #e6e2d9;padding-top:2mm;margin-top:2mm}
+.strip>div{flex:1}
+.strip h3{font-size:7.6pt;color:#0d6b64;letter-spacing:.06em;margin-bottom:.8mm}
+.strip p{font-size:7.3pt;color:#444;line-height:1.5}
+.side .box{flex:1;border:1px dashed #c9c4b8;border-radius:2mm;padding:2.4mm 2.8mm}
+.side h3{font-size:8pt;color:#0d6b64;margin-bottom:1mm;letter-spacing:.05em}
+.side p{font-size:7.4pt;color:#444;line-height:1.62}
+.side .no{color:#a4501a}
+.foot{margin-top:auto;padding-top:2mm;border-top:1px solid #e6e2d9;font-size:6.8pt;color:#999;
+  display:flex;justify-content:space-between}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body{background:#fff}
+  .a4{margin:0;page-break-after:always;box-shadow:none}
+  .a4:last-child{page-break-after:auto}
+}
+</style></head>
+<body><div class="a4">
+  <div class="shead">
+    <div><div class="tagline">EM CH.4 · ELECTROSTATICS</div><h1>考前兩頁：翻譯 + 押題 5 題</h1></div>
+    <div class="meta">12/07（一）10:10–11:00　50 分鐘<br>範圍 §4-1 ~ §4-6　題目為英文</div>
+  </div>
+
+  <h2 class="sec">A. 中英對照 <em>　考卷前半面多半考這個 —— 兩邊都要會，中翻英、英翻中都可能</em></h2>
+  <div class="tcols"><div class="trow"><b>electric field intensity <b>E</b></b><span>電場強度</span></div><div class="trow"><b>electric flux density <b>D</b></b><span>電通密度（電位移）</span></div><div class="trow"><b>charge density ρ<sub>v</sub></b><span>電荷密度（體）</span></div><div class="trow"><b>surface charge density ρ<sub>s</sub></b><span>面電荷密度</span></div><div class="trow"><b>line charge density ρ<sub>ℓ</sub></b><span>線電荷密度</span></div><div class="trow"><b>current density <b>J</b></b><span>電流密度</span></div><div class="trow"><b>convection current</b><span>對流電流</span></div><div class="trow"><b>conduction current</b><span>傳導電流</span></div><div class="trow"><b>Coulomb's law</b><span>庫侖定律</span></div><div class="trow"><b>Gauss's law</b><span>高斯定律</span></div><div class="trow"><b>Gaussian surface</b><span>高斯面</span></div><div class="trow"><b>divergence</b><span>散度</span></div><div class="trow"><b>conservative field</b><span>保守場</span></div><div class="trow"><b>electric potential V</b><span>電位</span></div><div class="trow"><b>potential difference</b><span>電位差</span></div><div class="trow"><b>equipotential</b><span>等位（面）</span></div><div class="trow"><b>permittivity ε</b><span>介電係數</span></div><div class="trow"><b>relative permittivity ε<sub>r</sub></b><span>相對介電係數</span></div><div class="trow"><b>dielectric material</b><span>介電材料</span></div><div class="trow"><b>polarization <b>P</b></b><span>極化</span></div><div class="trow"><b>conductor / perfect conductor</b><span>導體／理想導體</span></div><div class="trow"><b>conductivity σ</b><span>導電率</span></div><div class="trow"><b>drift velocity <b>u</b></b><span>漂移速度</span></div><div class="trow"><b>mobility μ</b><span>遷移率</span></div><div class="trow"><b>semiconductor</b><span>半導體</span></div><div class="trow"><b>Ohm's law</b><span>歐姆定律</span></div><div class="trow"><b>electrostatic equilibrium</b><span>靜電平衡</span></div><div class="trow"><b>boundary condition</b><span>邊界條件</span></div></div>
+  <div class="note"><b>句型提示：</b>「… is defined as …」→「…定義為…」；「Find / Determine / Obtain …」→「求…」；
+  「… in the region …」→「在…區域內的…」；「with respect to the origin」→「相對於原點」。</div>
+
+  <h2 class="sec" style="margin-top:4mm">B. 押題（順位＝我認為出現的機率）</h2>
+  <div class="q">
+  <div class="qh"><span class="rk">押 1</span><span class="no">4.11</span>
+    <span class="ti">四電荷對稱疊加</span><span class="sc">§4-3</span></div>
+  <div class="why">最典型的「對稱讓向量抵消」題：8 分鐘寫得完、評分點清楚、幾乎每屆都出類似款。</div>
+  <div class="core">E = Σ kq<b>R̂</b>/R²　→　對稱只剩軸向，乘 cos = h/R</div>
+  <ol><li>R = √(半對角線² + 5²) = √((√2)²+5²) = √27 = 5.196 m</li><li>每顆的軸向分量 = kQ/R² × (5/R)</li><li>四顆相加（水平兩兩抵消）：E = 4 × 9×10⁹×40×10⁻⁶/27 × 5/5.196</li></ol>
+  <div class="ans"><b>ANS</b><span><b>E</b> = <b>ẑ</b> 51.2 kV/m（向上）</span></div>
+  <div class="trap">水平距離是<b>半對角線 √2 m</b>，不是 1 m 也不是 2 m。</div>
+</div>
+  <div class="q">
+  <div class="qh"><span class="rk">押 2</span><span class="no">4.27</span>
+    <span class="ti">圓柱殼分三區</span><span class="sc">§4-4</span></div>
+  <div class="why">高斯定律最愛出的「分區」題：三個區域各一段，助教照點給分，最適合當大題。</div>
+  <div class="core">D·2πrL = Q<sub>enc</sub>　　Q<sub>enc</sub> = ρ<sub>v0</sub> × <b>殼</b>的體積</div>
+  <ol><li>r &lt; 1：裡面空的 → Q<sub>enc</sub> = 0 → D = 0</li><li>1 &lt; r &lt; 3：Q<sub>enc</sub> = ρ<sub>v0</sub>π(r² − 1)L → D = r̂ ρ<sub>v0</sub>(r²−1)/2r</li><li>r ≥ 3：Q<sub>enc</sub> = ρ<sub>v0</sub>π(9 − 1)L → D = r̂ 4ρ<sub>v0</sub>/r</li></ol>
+  <div class="ans"><b>ANS</b><span>D = 0　｜　r̂ ρ<sub>v0</sub>(r²−1)/2r　｜　r̂ 4ρ<sub>v0</sub>/r</span></div>
+  <div class="trap">殼的體積是 π(r² − 1)L，<b>不是</b> πr²L。三個都要寫，少一段就少一段分。</div>
+</div>
+  <div class="strip">
+    <div><h3>常數</h3><p>ε<sub>0</sub> = 8.854×10<sup>−12</sup> F/m<br>k = 1/4πε<sub>0</sub> = 9×10<sup>9</sup><br>e = 1.6×10<sup>−19</sup> C</p></div>
+    <div><h3>單位換算</h3><p>μC → ×10<sup>−6</sup>　nC → ×10<sup>−9</sup>　mC → ×10<sup>−3</sup><br>cm → ×10<sup>−2</sup>　mm → ×10<sup>−3</sup><br>S/m = 1/(Ω·m)</p></div>
+    <div><h3>代數字前的三件事</h3><p>① 全部換成 SI（m、C、V）<br>② 半徑還是直徑看清楚<br>③ 答案要有方向或正負號</p></div>
+  </div>
+  <div class="foot"><span>Fundamentals of Applied Electromagnetics, 8e, Ch.4</span><span>1 / 2</span></div>
+</div><div class="a4">
+  <div class="shead" style="border-color:#d8d3c7">
+    <div><div class="tagline">PRIORITY 3 – 5</div><h1>押題續：後三題＋備位</h1></div>
+    <div class="meta">每題約 8–10 分鐘　先寫公式再代數字</div>
+  </div>
+  <div class="q">
+  <div class="qh"><span class="rk">押 3</span><span class="no">4.1</span>
+    <span class="ti">立方體總電荷</span><span class="sc">§4-2</span></div>
+  <div class="why">最標準的三重積分題：密度可分成三個獨立因子 → 拆成三個單積分相乘，5 分鐘結束。</div>
+  <div class="core">Q = ∫ρ<sub>v</sub> dυ　　可分離 → (∫x)(∫y²)(∫e<sup>−2z</sup>)</div>
+  <ol><li>dq = xy²e<sup>−2z</sup> dx dy dz，三方向都 0→2</li><li>∫x dx = 2　｜　∫y²dy = 8/3　｜　∫e<sup>−2z</sup>dz = (1−e<sup>−4</sup>)/2 = 0.491</li><li>相乘 2 × 2.667 × 0.491 = 2.62</li></ol>
+  <div class="ans"><b>ANS</b><span>Q = 2.62 mC</span></div>
+  <div class="trap">三個上下限一樣（0→2）才可以拆；有一個不同就得老實做三重積分。</div>
+</div>
+  <div class="q">
+  <div class="qh"><span class="rk">押 4</span><span class="no">4.32</span>
+    <span class="ti">圓環：先 V 再求 E</span><span class="sc">§4-5</span></div>
+  <div class="why">一題同時考「V 用純量加法」和「E = −∇V 微分」，題目短、鑑別度高，老師最愛。</div>
+  <div class="core">V = Σkq/R（R 都一樣 → 直接乘總電荷）　　<b>E</b> = −∇V</div>
+  <ol><li>環上每點到 P 距離都是 √(a²+z²)，總電荷 = ρ<sub>ℓ</sub>(2πa)</li><li>V = k(2πaρ<sub>ℓ</sub>)/√(a²+z²) = ρ<sub>ℓ</sub>a/[2ε<sub>0</sub>√(a²+z²)]</li><li>E<sub>z</sub> = −dV/dz = −ρ<sub>ℓ</sub>a/(2ε<sub>0</sub>)·(−z)(a²+z²)<sup>−3/2</sup></li></ol>
+  <div class="ans"><b>ANS</b><span>V = ρ<sub>ℓ</sub>a/2ε<sub>0</sub>√(a²+z²)　；　<b>E</b> = <b>ẑ</b> ρ<sub>ℓ</sub>az/[2ε<sub>0</sub>(a²+z²)<sup>3/2</sup>]</span></div>
+  <div class="trap">微分 (a²+z²)<sup>−1/2</sup> 會掉出 −z(a²+z²)<sup>−3/2</sup>，兩個負號相乘才變正。z=0 時 E=0，可以自我檢查。</div>
+</div>
+  <div class="q">
+  <div class="qh"><span class="rk">押 5</span><span class="no">4.45</span>
+    <span class="ti">中空圓柱電阻（＋4.41 漂移速度）</span><span class="sc">§4-6</span></div>
+  <div class="why">§4-6 只有兩題，4.45 三分鐘就能寫完；漂移速度常常夾在同題當 (c) 小題。</div>
+  <div class="core">R = L/(σA)，中空 A = π(b² − a²)　｜　<b>u</b> = ±μ<b>E</b>，E = V/L</div>
+  <ol><li>A = π(0.03² − 0.02²) = π×5×10⁻⁴ = 1.571×10⁻³ m²</li><li>R = 0.2/(3×10⁴ × 1.571×10⁻³) = 0.2/47.12</li><li>4.41(c)：E = 5/0.08 = 62.5 V/m → u<sub>e</sub> = −0.13E、u<sub>h</sub> = +0.05E</li></ol>
+  <div class="ans"><b>ANS</b><span>R = 4.24×10⁻³ Ω ≈ 4.2 mΩ　；　u<sub>e</sub> = −8.125、u<sub>h</sub> = +3.125 m/s</span></div>
+  <div class="trap">題目給的是<b>半徑</b>不是直徑。電子逆 E、電洞順 E，正負號要寫。</div>
+</div>
+
+  <div class="strip">
+    <div><h3>50 分鐘怎麼分</h3><p><b>0–5</b> 翻譯（先寫，穩拿）　<b>5–14</b> 4.11　<b>14–24</b> 4.27　<b>24–34</b> 4.1　<b>34–44</b> 4.32　<b>44–50</b> 4.45＋檢查</p></div>
+  </div>
+
+  <div class="side">
+    <div class="box"><h3>備位（若前面那題被換掉）</h3>
+      <p><b>4.13</b> 反解 q<sub>2</sub>：令 E<sub>y1</sub>+E<sub>y2</sub>=0 → −94.7 μC<br>
+      <b>4.30</b> 四電荷電位：V=Σkq/R；x=a/2 → 0.55Q/πε<sub>0</sub>a<br>
+      <b>4.23</b> 散度＋通量：ρ<sub>v</sub>=y³z³，Q=32 C（兩路一致）<br>
+      <b>4.39</b> 電位差：(ρ<sub>ℓ</sub>/2πε<sub>0</sub>)ln(r<sub>B</sub>/r<sub>A</sub>) → −117 V</p></div>
+    <div class="box"><h3 class="no">這幾題先不要花時間</h3>
+      <p><b>4.19</b> 純證明（寫對稱性即可，佔分少）<br>
+      <b>4.34 / 4.37</b> 長推導，ln 整理容易錯<br>
+      <b>4.17</b> ρ<sub>s</sub>∝r² 的重積分，代換不熟會卡<br>
+      <b>4.15</b> 圓弧分量積分，容易符號錯<br>
+      <b>4.9</b> 特殊密度 −cr²，題型冷門</p></div>
+    <div class="box"><h3>如果只考 4 題</h3>
+      <p>4-2 或 4-6 最可能被併掉（或縮成小題）。<br>
+      優先順序改成：<b>4.11 → 4.27 → 4.32 → 4.1</b>，<br>
+      4.45 只背「R = L/σA、A = π(b²−a²)」一行就夠。<br>
+      翻譯半面先把 28 個名詞掃過一次，不會的空著最後再回來。</p></div>
+  </div>
+  <div class="strip" style="margin-top:3mm">
+    <div><h3>交卷前 60 秒自問</h3><p>
+      ① 高斯面選對形狀了嗎（球／柱／面）？<br>
+      ② 殼的 Q<sub>enc</sub> 用 π(r²−a²)L 了嗎？<br>
+      ③ 水平距離是半對角線，不是邊長吧？</p></div>
+    <div><h3>　</h3><p>
+      ④ V 是純量，「直接加」沒錯吧？<br>
+      ⑤ E = −dV/dz 的負號還在嗎？<br>
+      ⑥ 每個數字都換成 m / C / V 了嗎？</p></div>
+    <div><h3>　</h3><p>
+      ⑦ 答案寫了方向（ẑ、徑向、逆 E）嗎？<br>
+      ⑧ 數量級合理嗎（kV/m、mΩ、μC）？<br>
+      <b>先寫公式，再代數字 —— 公式對就有部分分。</b></p></div>
+  </div>
+
+  <div class="foot"><span>押題是機率判斷，不是保證 —— 至少把 5 題的「第一步」練到反射</span><span>2 / 2</span></div>
+</div></body></html>

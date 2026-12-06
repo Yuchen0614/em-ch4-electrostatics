@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>考前押題 9 題｜歷屆考法 × 猜題邏輯 × 詳解</title>
+<style>
+:root{
+  --bg:#f7f5f0; --card:#fff; --ink:#15171c; --ink2:#3d4249; --muted:#6f7683;
+  --line:#e6e2d9; --acc:#0d6b64; --acc-l:#e6f2f0; --amber:#b7791f; --star:#d97706; --red:#b3402a;
+  --serif:Cambria,Georgia,serif;
+  --sans:"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;font-size:16px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 22px 80px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:26px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--star),var(--acc))}
+.kicker{font-size:11px;letter-spacing:.15em;color:var(--star);font-weight:800;text-transform:uppercase}
+.hero h1{margin:4px 0 6px;font-size:26px}
+.hero p{margin:0;color:var(--muted);font-size:14px}
+nav.back{font-size:13px;margin-bottom:14px}
+nav.back a{color:var(--acc);text-decoration:none;font-weight:600}
+section{margin-top:34px}
+h2{font-size:20px;border-bottom:2px solid var(--line);padding-bottom:8px;display:flex;gap:10px;align-items:baseline}
+h2 .n{font-size:12px;color:#fff;background:var(--acc);border-radius:6px;padding:2px 8px;font-weight:700;letter-spacing:.04em}
+h3{font-size:16px;margin:18px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:12px}
+.ev{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.ev:last-child{border-bottom:none}
+.ev .q{font-weight:800;color:var(--acc);font-family:var(--serif)}
+.ev .d b{color:var(--ink)}
+.rule{display:flex;gap:10px;margin:10px 0;font-size:15px}
+.rule .rn{flex:0 0 26px;height:26px;border-radius:50%;background:var(--acc-l);color:var(--acc);font-weight:800;display:grid;place-items:center;font-size:13px}
+.rule p{margin:2px 0 0}
+.evi{font-size:13.5px;color:var(--muted);margin:2px 0 0 36px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);letter-spacing:.04em;background:var(--bg)}
+.skip td:first-child{font-family:var(--serif);font-weight:700;color:var(--red);white-space:nowrap}
+
+/* 老師 24 單字 */
+.tgrid24{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.trow24{display:flex;gap:8px;padding:5px 2px;border-bottom:1px dashed var(--line);font-size:14px;break-inside:avoid}
+.trow24 b{font-weight:400;font-family:var(--serif);font-size:14.5px;color:var(--ink);flex:1}
+.trow24 span{color:var(--acc);font-weight:600;flex:1;text-align:right}
+
+/* 題卡 */
+.pick{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:16px;overflow:hidden}
+.pick.top{border-left:4px solid var(--star)}
+.pick.r2{border-left:4px solid var(--line)}
+.ph{display:flex;align-items:baseline;gap:10px;padding:14px 20px 0;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:800;background:var(--star);color:#fff;border-radius:6px;padding:3px 10px}
+.badge.r2{background:transparent;color:var(--star);border:1.5px solid var(--star)}
+.ph .no{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--acc)}
+.ph .sec{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 7px}
+.ph .ti{font-weight:700;font-size:16px}
+.qen{margin:10px 20px 0;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--acc);
+  border-radius:9px;padding:11px 14px;font-family:var(--serif);font-size:15px;line-height:1.7;color:var(--ink2)}
+.qen .lab{font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;color:var(--acc);font-weight:800;margin-right:6px}
+.qcn{margin:8px 20px 0;font-size:14.5px;color:var(--muted)}
+.qcn .lab{font-size:9.5px;letter-spacing:.14em;color:var(--muted);font-weight:800;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:6px}
+.core{margin:12px 20px 0;font-family:var(--serif);font-size:15.5px;background:var(--acc-l);
+  border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:9px 13px;line-height:1.8}
+.steps{margin:12px 20px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding-left:30px;margin:7px 0;font-size:15px;color:var(--ink2)}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:3px;width:20px;height:20px;
+  border-radius:50%;background:var(--acc-l);color:var(--acc);font-size:12px;font-weight:800;display:grid;place-items:center}
+.steps .why{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.steps .why:before{content:"↳ 原因：";color:var(--acc);font-weight:700}
+.ans{margin:12px 20px 16px;background:var(--acc);color:#fff;border-radius:9px;padding:10px 14px;
+  font-family:var(--serif);font-size:15.5px;line-height:1.7}
+.ans b{font-family:var(--sans);font-size:10px;letter-spacing:.14em;opacity:.85;display:block;margin-bottom:2px}
+.trap{margin:0 20px 16px;font-size:13.5px;color:var(--amber);background:color-mix(in srgb,var(--amber) 8%,transparent);
+  border:1px dashed color-mix(in srgb,var(--amber) 35%,transparent);border-radius:8px;padding:8px 12px}
+.trap b{color:var(--red)}
+.timechip{margin-left:auto;font-size:12px;color:var(--muted)}
+.linkrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;border:1.5px solid var(--acc);color:var(--acc);border-radius:10px;padding:9px 18px;
+  font-weight:700;text-decoration:none;font-size:14.5px}
+.btn.fill{background:var(--acc);color:#fff}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="back"><a href="index.html">← 回 19 題主站</a></nav>
+
+<div class="hero">
+  <div class="kicker">Prediction Sheet · Ch.4 Electrostatics</div>
+  <h1>考前押題 9 題 ＋ 老師點名單字 24</h1>
+  <p>老師點名 24 個英文單字 → 歷屆考法 → 猜題邏輯 → 不考名單與原因 → 每題中英題目＋逐步詳解 → 模擬考（隨機抽題、無圖、計時）。</p>
+</div>
+
+<!-- ================= 歷屆考法 ================= -->
+<section id="history">
+<h2><span class="n">1</span>上屆四次考試實際怎麼考</h2>
+<p style="font-size:14.5px;color:var(--ink2)">把老師公告的四次範圍，跟課本 8e 的星號題逐一比對（星號＝附錄 E 有答案＝他的題庫）：</p>
+<div class="card">
+  <div class="ev"><span class="q">Q1 9/21</span><span class="d"><b>範圍 1-1~1-6，星號 5 顆全出</b>。<b>1-2×2</b>（波參數計算：1.6 海波、1.10 波長）、<b>1-3</b>（1.12 相位領落）、<b>1-4</b>（1.14 衰減常數）、<b>1-5</b>（1.23 複數 ln）。全都是「兩三行出數字」的短計算。</span></div>
+  <div class="ev"><span class="q">Q2 10/12</span><span class="d"><b>範圍 1-7~2-6，星號 9 顆全出</b>。<b>1-6</b>（1.26 相量 RC）、<b>2-2×2</b>（2.4、2.8 線參數）、<b>2-3×2</b>（2.14 無失真、2.16 反求 RLGC）、<b>2-5</b>（2.10 微帶設計）、<b>2-6×3</b>（2.18 同軸幾何、2.21 駐波反求 Z<sub>L</sub>、2.23 最小駐波比）。→ 同節出 2~3 題從這場開始。</span></div>
+  <div class="ev"><span class="q">Q3 10/27</span><span class="d"><b>範圍 2-7、2-9、3-1~3-3(柱)，星號 11 顆全出</b>。<b>2-7×2</b>（2.27、2.35 輸入阻抗）、<b>2-8×2</b>（2.37 短路線、2.39 四分之一波）、<b>2-9</b>（2.44 功率流）、<b>3-1×5</b>（3.9/3.11/3.13/3.15/3.17 五題全出）、<b>3-3</b>（3.30）。</span></div>
+  <div class="ev"><span class="q">Q4 11/16</span><span class="d"><b>範圍 3-3(球)~3-7，星號 11 顆全出</b>。<b>3-1×5、3-3</b> 與 Q3 <b>一模一樣原題重出</b>（6 題重複！）、再加 <b>3-4×3</b>（3.38/3.40/3.43 梯度與方向導數）、<b>3-5×2</b>（3.47 反求場、3.50 散度定理）。</span></div>
+</div>
+</section>
+
+<!-- ================= 猜題邏輯 ================= -->
+<section id="logic">
+<h2><span class="n">2</span>從上面推出的五條規律＝猜題邏輯</h2>
+<div class="card">
+  <div class="rule"><span class="rn">1</span><div><b>每個有星號的節，至少出一題，四場全中、從不跳節。</b><p class="evi">反例：1-1 沒有星號題 → Q1 完全沒出 1-1 的題目。老師是「在星號池裡按節鋪滿」，不是隨機抽。</p></div></div>
+  <div class="rule"><span class="rn">2</span><div><b>同節會整批出。</b><p class="evi">2-6 一次三題、3-1 一次五題。所以押題不能只押「每節一題」，要連同節第二題一起備。</p></div></div>
+  <div class="rule"><span class="rn">3</span><div><b>題量遞增：5 → 9 → 11 → 11 顆星。</b><p class="evi">你們這屆把四場壓成一場（4-1~4-6），Ch4 星號密度又是全課本最高（19/47=40%）→ 合理推估 6~9 題、每節 1~2 題。</p></div></div>
+  <div class="rule"><span class="rn">4</span><div><b>範圍重疊的節，原題直接重考。</b><p class="evi">Q3→Q4 重疊 3-1~3-3，六題一字未改。→ 考前把同節的題型練熟，比猜新題划算。</p></div></div>
+  <div class="rule"><span class="rn">5</span><div><b>口味：短算式、正逆運算、附錄 E 可驗證；不考操作型。</b><p class="evi">Smith Chart（2-10~2-12 的 8 顆星）四場都沒考 → 他避開看圖畫圖的操作題。2.16 是 2.4/2.8 的逆運算 → 他喜歡「同一技能正反各考一次」。</p></div></div>
+</div>
+<p style="font-size:14px;color:var(--muted);margin-top:10px">⚠ 樣本只有四場、同一個老師。「每節覆蓋」「重疊重出」兩條很硬；「剛好出哪一題」終究是機率。所以下面每題都附完整解法 —— 就算換題，同節技能是同一套。</p>
+</section>
+
+
+<!-- ================= 老師點名單字 ================= -->
+<section id="teacher24">
+<h2><span class="n">★</span>老師點名會考的 24 個英文單字</h2>
+<p style="font-size:14.5px;color:var(--ink2)">這些是<b>確定分</b>：翻譯半面大概就從這裡出。兩向都要會（英→中、中→英），拼字要能寫出來。</p>
+<div class="card">
+<div class="tgrid24"><div class="trow24"><b>static conditions</b><span>靜態條件</span></div><div class="trow24"><b>electric current I</b><span>電流 I</span></div><div class="trow24"><b>electric current <b>J</b> (current density)</b><span>電流密度 J</span></div><div class="trow24"><b>relative permittivity</b><span>相對電容率</span></div><div class="trow24"><b>dielectric constant</b><span>介電常數</span></div><div class="trow24"><b>linear</b><span>線性（介質）</span></div><div class="trow24"><b>isotropic</b><span>各向同性</span></div><div class="trow24"><b>electric potential energy difference</b><span>電位能差</span></div><div class="trow24"><b>electric potential difference</b><span>電位差</span></div><div class="trow24"><b>Kirchhoff's voltage law</b><span>克希何夫電壓定律</span></div><div class="trow24"><b>conservative</b><span>保守的</span></div><div class="trow24"><b>irrotational field</b><span>無旋場</span></div><div class="trow24"><b>Poisson's equation</b><span>帕松方程式</span></div><div class="trow24"><b>Laplace's equation</b><span>拉普拉斯方程式</span></div><div class="trow24"><b>electrical permittivity</b><span>電容率（介電係數）</span></div><div class="trow24"><b>magnetic permeability</b><span>磁導率</span></div><div class="trow24"><b>conductivity</b><span>導電率</span></div><div class="trow24"><b>homogeneous</b><span>均勻（介質）</span></div><div class="trow24"><b>conductors</b><span>導體</span></div><div class="trow24"><b>dielectrics</b><span>介電質（絕緣體）</span></div><div class="trow24"><b>free electrons</b><span>自由電子</span></div><div class="trow24"><b>resistivity</b><span>電阻率</span></div><div class="trow24"><b>drift velocity</b><span>漂移速度</span></div><div class="trow24"><b>charge carrier mobility</b><span>載子遷移率</span></div></div>
+</div>
+</section>
+
+<!-- ================= 不考名單 ================= -->
+<section id="skip">
+<h2><span class="n">3</span>剩下的 10 題為什麼先放</h2>
+<p style="font-size:14.5px;color:var(--ink2)">不是「不會考」，是<b>投報率低</b>：出現機率 × 你寫對的機率。時間不夠時，這些先只練「第一步」。</p>
+<div class="card">
+<table>
+<tr><th>題</th><th>原因</th><th>萬一考了，最小保命動作</th></tr>
+<tr class="skip"><td>4.19</td><td>純對稱證明題，對錯一刀切、沒有部分分；上屆考的全是「可算出數字」的題</td><td>寫出「兩腰 y 分量抵消、−2ρ<sub>ℓ</sub> 大小恰好相等」三行即可得基本分</td></tr>
+<tr class="skip"><td>4.34</td><td>長積分 ln 整理，一個負號錯全題報廢，9 分鐘內寫對機率低</td><td>寫出 V=∫ρ<sub>ℓ</sub>dz′/4πε<sub>0</sub>√(b²+z′²) 和標準積分公式就有部分分</td></tr>
+<tr class="skip"><td>4.37</td><td>雙線電位要「定零點」概念＋兩個 ln，太長；技能已被 4.39 覆蓋</td><td>寫出單線 V=(ρ<sub>ℓ</sub>/2πε<sub>0</sub>)ln(r<sub>0</sub>/r) 和疊加式</td></tr>
+<tr class="skip"><td>4.17</td><td>ρ<sub>s</sub>∝r² 的積分要代換 u=r²+h²，數學地雷；對稱觀念已被 4.11/4.32 覆蓋</td><td>寫出環帶 dq=2πρ<sub>s0</sub>r³dr 和 dE<sub>z</sub> 的積分式</td></tr>
+<tr class="skip"><td>4.15</td><td>圓弧積分 r̂ 不能提出積分號，符號極易錯；(b)(c) 還要重算兩次</td><td>(a) 至少寫出 d<b>E</b>=kρ<sub>ℓ</sub>dφ/a·(−r̂) 與 a=0.02</td></tr>
+<tr class="skip"><td>4.9</td><td>密度 −cr² 冷門；(b) 電流方向要負號；同節 4.1/4.3/4.7 都是更乾淨的考法</td><td>(a) 寫出 ∫₀ᵃ(−cr²)(2πr)dr</td></tr>
+<tr class="skip"><td>4.7</td><td>一行就結束（J×4πR²），撐不起大題，比較可能當小題夾在其他題裡</td><td>記住答案 314.2 A 的來源：J(R=5)=1 × 4π(25)</td></tr>
+<tr class="skip"><td>4.25</td><td>同樣一行（4πρ<sub>0</sub>a³），太短；已被 4.27 分區題覆蓋同節技能</td><td>高斯面取 R=a：Q=D(a)·4πa²</td></tr>
+<tr class="skip"><td>4.39</td><td>原備位第三名，但 4-5 有 4.32/4.30 兩顆更好的星；技能（ln(r₂/r₁)）與 4.37 重疊</td><td>背 V<sub>AB</sub>=(ρ<sub>ℓ</sub>/2πε<sub>0</sub>)ln(r<sub>B</sub>/r<sub>A</sub>)，分子放終點</td></tr>
+<tr class="skip"><td>4.13 已在二輪</td><td>—</td><td>—</td></tr>
+</table>
+<p style="font-size:13.5px;color:var(--muted)">註：4.13 在二輪名單內，所以未考清單實為 9 題 + 4.13 已收錄。若考卷一節出三題（如上屆 2-6），最先遞補的是 <b>4.25</b>（一行）與 <b>4.7</b>（一行）——它們短，適合當小題。</p>
+</div>
+</section>
+
+__PICKS__
+
+<div class="linkrow">
+  <a class="btn fill" href="exam.html">▶ 開始模擬考（隨機 5 題・無圖・計時）</a>
+  <a class="btn" href="sheet.pdf">⬇ 兩頁 A4 速查 PDF</a>
+  <a class="btn" href="index.html">← 回 19 題主站</a>
+</div>
+
+<footer>推論基礎：老師公告之四場範圍 × 課本 8e 附錄 E 星號題還原。押題是機率不是保證。</footer>
+</div>
+</body>
+</html>

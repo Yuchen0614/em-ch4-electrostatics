@@ -39,6 +39,12 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;verti
 th{font-size:12px;color:var(--muted);letter-spacing:.04em;background:var(--bg)}
 .skip td:first-child{font-family:var(--serif);font-weight:700;color:var(--red);white-space:nowrap}
 
+/* 老師 24 單字 */
+.tgrid24{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.trow24{display:flex;gap:8px;padding:5px 2px;border-bottom:1px dashed var(--line);font-size:14px;break-inside:avoid}
+.trow24 b{font-weight:400;font-family:var(--serif);font-size:14.5px;color:var(--ink);flex:1}
+.trow24 span{color:var(--acc);font-weight:600;flex:1;text-align:right}
+
 /* 題卡 */
 .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:16px;overflow:hidden}
 .pick.top{border-left:4px solid var(--star)}
@@ -82,8 +88,8 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;color:v
 
 <div class="hero">
   <div class="kicker">Prediction Sheet · Ch.4 Electrostatics</div>
-  <h1>考前押題 9 題</h1>
-  <p>歷屆考法 → 猜題邏輯 → 不考名單與原因 → 每題中英題目＋逐步詳解。最下方有模擬考（隨機抽題、無圖、計時）。</p>
+  <h1>考前押題 9 題 ＋ 老師點名單字 24</h1>
+  <p>老師點名 24 個英文單字 → 歷屆考法 → 猜題邏輯 → 不考名單與原因 → 每題中英題目＋逐步詳解 → 模擬考（隨機抽題、無圖、計時）。</p>
 </div>
 
 <!-- ================= 歷屆考法 ================= -->
@@ -109,6 +115,16 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;color:v
   <div class="rule"><span class="rn">5</span><div><b>口味：短算式、正逆運算、附錄 E 可驗證；不考操作型。</b><p class="evi">Smith Chart（2-10~2-12 的 8 顆星）四場都沒考 → 他避開看圖畫圖的操作題。2.16 是 2.4/2.8 的逆運算 → 他喜歡「同一技能正反各考一次」。</p></div></div>
 </div>
 <p style="font-size:14px;color:var(--muted);margin-top:10px">⚠ 樣本只有四場、同一個老師。「每節覆蓋」「重疊重出」兩條很硬；「剛好出哪一題」終究是機率。所以下面每題都附完整解法 —— 就算換題，同節技能是同一套。</p>
+</section>
+
+
+<!-- ================= 老師點名單字 ================= -->
+<section id="teacher24">
+<h2><span class="n">★</span>老師點名會考的 24 個英文單字</h2>
+<p style="font-size:14.5px;color:var(--ink2)">這些是<b>確定分</b>：翻譯半面大概就從這裡出。兩向都要會（英→中、中→英），拼字要能寫出來。</p>
+<div class="card">
+<div class="tgrid24"><div class="trow24"><b>static conditions</b><span>靜態條件</span></div><div class="trow24"><b>electric current I</b><span>電流 I</span></div><div class="trow24"><b>electric current <b>J</b> (current density)</b><span>電流密度 J</span></div><div class="trow24"><b>relative permittivity</b><span>相對電容率</span></div><div class="trow24"><b>dielectric constant</b><span>介電常數</span></div><div class="trow24"><b>linear</b><span>線性（介質）</span></div><div class="trow24"><b>isotropic</b><span>各向同性</span></div><div class="trow24"><b>electric potential energy difference</b><span>電位能差</span></div><div class="trow24"><b>electric potential difference</b><span>電位差</span></div><div class="trow24"><b>Kirchhoff's voltage law</b><span>克希何夫電壓定律</span></div><div class="trow24"><b>conservative</b><span>保守的</span></div><div class="trow24"><b>irrotational field</b><span>無旋場</span></div><div class="trow24"><b>Poisson's equation</b><span>帕松方程式</span></div><div class="trow24"><b>Laplace's equation</b><span>拉普拉斯方程式</span></div><div class="trow24"><b>electrical permittivity</b><span>電容率（介電係數）</span></div><div class="trow24"><b>magnetic permeability</b><span>磁導率</span></div><div class="trow24"><b>conductivity</b><span>導電率</span></div><div class="trow24"><b>homogeneous</b><span>均勻（介質）</span></div><div class="trow24"><b>conductors</b><span>導體</span></div><div class="trow24"><b>dielectrics</b><span>介電質（絕緣體）</span></div><div class="trow24"><b>free electrons</b><span>自由電子</span></div><div class="trow24"><b>resistivity</b><span>電阻率</span></div><div class="trow24"><b>drift velocity</b><span>漂移速度</span></div><div class="trow24"><b>charge carrier mobility</b><span>載子遷移率</span></div></div>
+</div>
 </section>
 
 <!-- ================= 不考名單 ================= -->

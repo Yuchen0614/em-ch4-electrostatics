@@ -62,34 +62,30 @@ ol li:nth-child(4):before{content:"\\2463"}
 """
 
 TERMS = [
-    ("electric field intensity <b>E</b>", "電場強度"),
-    ("electric flux density <b>D</b>", "電通密度"),
-    ("charge density ρ<sub>v</sub> / ρ<sub>s</sub> / ρ<sub>\u2113</sub>", "體／面／線電荷密度"),
-    ("current density <b>J</b>", "電流密度"),
-    ("Coulomb's law", "庫侖定律"),
-    ("Gauss's law", "高斯定律"),
-    ("Gaussian surface", "高斯面"),
-    ("divergence", "散度"),
-    ("conservative field", "保守場"),
-    ("electric potential V", "電位"),
-    ("potential difference", "電位差"),
-    ("equipotential", "等位面"),
-    ("permittivity ε", "介電係數"),
-    ("relative permittivity ε<sub>r</sub>", "相對介電係數"),
-    ("dielectric material", "介電材料"),
-    ("polarization <b>P</b>", "極化"),
-    ("conductor / perfect conductor", "導體／理想導體"),
-    ("conductivity σ", "導電率"),
-    ("drift velocity <b>u</b>", "漂移速度"),
-    ("mobility μ", "遷移率"),
-    ("semiconductor", "半導體"),
-    ("Ohm's law", "歐姆定律"),
-    ("electrostatic equilibrium", "靜電平衡"),
-    ("boundary condition", "邊界條件"),
-    ("first octant", "第一卦限"),
-    ("round-top cone", "圓頂錐"),
-    ("hollow cylinder", "中空圓柱"),
-    ("per unit length", "單位長度"),
+    ("static conditions", "靜態條件"),
+    ("electric current I", "電流 I"),
+    ("electric current <b>J</b> (current density)", "電流密度 J"),
+    ("relative permittivity", "相對電容率"),
+    ("dielectric constant", "介電常數"),
+    ("linear", "線性（介質）"),
+    ("isotropic", "各向同性"),
+    ("electric potential energy difference", "電位能差"),
+    ("electric potential difference", "電位差"),
+    ("Kirchhoff's voltage law", "克希何夫電壓定律"),
+    ("conservative", "保守的"),
+    ("irrotational field", "無旋場"),
+    ("Poisson's equation", "帕松方程式"),
+    ("Laplace's equation", "拉普拉斯方程式"),
+    ("electrical permittivity", "電容率（介電係數）"),
+    ("magnetic permeability", "磁導率"),
+    ("conductivity", "導電率"),
+    ("homogeneous", "均勻（介質）"),
+    ("conductors", "導體"),
+    ("dielectrics", "介電質（絕緣體）"),
+    ("free electrons", "自由電子"),
+    ("resistivity", "電阻率"),
+    ("drift velocity", "漂移速度"),
+    ("charge carrier mobility", "載子遷移率"),
 ]
 
 Q = [
@@ -177,9 +173,9 @@ p2qs = "".join(q_block(q) for q in Q[4:])
 
 page1 = ('<div class="a4">'
  '<div class="shead"><div><div class="tagline">EM CH.4 &middot; 12/07 10:10</div>'
- '<h1>考前兩頁：翻譯 28 ＋ 押題 9（依上屆考古規律）</h1></div>'
+ '<h1>考前兩頁：翻譯 24（老師指定）＋ 押題 9（依上屆考古規律）</h1></div>'
  '<div class="meta">規律：每節至少一題｜同節常出兩題<br>預估 6~9 題、一題 6~7 分鐘</div></div>'
- '<h2 class="sec">A. 中英對照　<em>半面翻譯用 —— 兩向都要會</em></h2>'
+ '<h2 class="sec">A. 中英對照 24　<em>老師點名會考的單字 —— 兩向都要會，這 24 題是確定分</em></h2>'
  '<div class="tcols">' + terms_html + '</div>'
  '<h2 class="sec" style="margin-top:2.6mm">B. 押題　<em>橘框＝第一輪必練；白框＝二輪</em></h2>'
  '<div class="qgrid">' + p1qs + '</div>'

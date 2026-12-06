@@ -146,6 +146,14 @@ for t, h, d in PLAN:
     plan += f'<li><span class="t">{t}</span><h4>{h}</h4><p>{d}</p></li>'
 plan += '</ul></div></section>'
 
+# ---------- 老師點名 24 單字 ----------
+import json as _json
+TEACHER24 = _json.loads('[["static conditions", "靜態條件"], ["electric current I", "電流 I"], ["electric current <b>J</b> (current density)", "電流密度 J"], ["relative permittivity", "相對電容率"], ["dielectric constant", "介電常數"], ["linear", "線性（介質）"], ["isotropic", "各向同性"], ["electric potential energy difference", "電位能差"], ["electric potential difference", "電位差"], ["Kirchhoff\'s voltage law", "克希何夫電壓定律"], ["conservative", "保守的"], ["irrotational field", "無旋場"], ["Poisson\'s equation", "帕松方程式"], ["Laplace\'s equation", "拉普拉斯方程式"], ["electrical permittivity", "電容率（介電係數）"], ["magnetic permeability", "磁導率"], ["conductivity", "導電率"], ["homogeneous", "均勻（介質）"], ["conductors", "導體"], ["dielectrics", "介電質（絕緣體）"], ["free electrons", "自由電子"], ["resistivity", "電阻率"], ["drift velocity", "漂移速度"], ["charge carrier mobility", "載子遷移率"]]')
+t24html = '<section id="teacher24"><div class="sh"><span class="num">老師</span><h2>點名會考的 24 個英文單字</h2><span class="cnt">確定分</span></div><div class="card"><div class="tgrid24">'
+for a, bb in TEACHER24:
+    t24html += f'<div class="trow24"><b>{a}</b><span>{bb}</span></div>'
+t24html += '</div><p style="font-size:13.5px;margin-bottom:0"><b>這 24 個是老師明說會考的</b> —— 翻譯半面大概就從這裡出。兩向都要會（英→中、中→英），拼字要能寫出來。</p></div></section>'
+
 # ---------- 公式卡 ----------
 fml = '<section id="formula"><div class="sh"><span class="num">公式</span><h2>12 條必背（先背這張就好）</h2><span class="cnt">深色底＝最常出現</span></div><div class="fgrid">'
 for lab, f, key in FORMULAS:
@@ -328,7 +336,7 @@ foot = f"""
 """
 
 head = head.replace("@@CSS@@", CSS)
-html = head + hero + dist + plan + fml + gl + mb + secs + probs + cheat + foot
+html = head + hero + dist + plan + t24html + fml + gl + mb + secs + probs + cheat + foot
 
 with io.open(OUT, "w", encoding="utf-8") as f:
     f.write(html)

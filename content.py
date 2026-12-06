@@ -45,8 +45,8 @@ SECTIONS = [
         id="s3", num="4-3", title="Coulomb's Law",
         lead="點電荷的場 + 疊加。四題裡有兩題是「對稱讓你只算一個分量」。",
         body=f"""
-        <div class="eq b"><b>E</b> = {fr('q', '4πε<sub>0</sub>R²')} <b>R̂</b>　=　{fr('q(<b>R</b> − <b>R</b>′)', '4πε<sub>0</sub>|<b>R</b> − <b>R</b>′|³')}　　（<b>R</b> = 場點，<b>R</b>′ = 電荷位置）</div>
-        <p><b>分布型</b>就把 q 換成 dq = ρ<sub>v</sub>dυ′ / ρ<sub>s</sub>ds′ / ρ<sub>ℓ</sub>dl′ 再積分。方向 <b>R̂</b> 會隨積分點改變，<b>不能提出積分號</b>。</p>
+        <div class="eq b"><b>E</b> = {fr('q', '4πε<sub>0</sub>R²')} <b>[HAT:R]</b>　=　{fr('q(<b>R</b> − <b>R</b>′)', '4πε<sub>0</sub>|<b>R</b> − <b>R</b>′|³')}　　（<b>R</b> = 場點，<b>R</b>′ = 電荷位置）</div>
+        <p><b>分布型</b>就把 q 換成 dq = ρ<sub>v</sub>dυ′ / ρ<sub>s</sub>ds′ / ρ<sub>ℓ</sub>dl′ 再積分。方向 <b>[HAT:R]</b> 會隨積分點改變，<b>不能提出積分號</b>。</p>
         <p><b>對稱三招</b>（考試最省時間的地方）：
         ① 對稱軸上的點 → 只有軸向分量留著，垂直分量兩兩抵消；
         ② 圓環／圓盤軸上 → 每個 dq 到 P 距離都一樣，只有 z 分量相加；
@@ -54,7 +54,7 @@ SECTIONS = [
         <p><b>四個要背的結果</b>（推導太慢，考場直接用）：</p>
         <table>
           <tr><th>場源</th><th>電場</th><th>方向／備註</th></tr>
-          <tr><td>無限長線 ρ<sub>ℓ</sub></td><td>E = ρ<sub>ℓ</sub> / (2πε<sub>0</sub>r)</td><td>徑向 r̂，跟 1/r</td></tr>
+          <tr><td>無限長線 ρ<sub>ℓ</sub></td><td>E = ρ<sub>ℓ</sub> / (2πε<sub>0</sub>r)</td><td>徑向 [HAT:r]，跟 1/r</td></tr>
           <tr><td>無限大面 ρ<sub>s</sub></td><td>E = ρ<sub>s</sub> / (2ε<sub>0</sub>)</td><td>垂直面，<b>與距離無關</b></td></tr>
           <tr><td>圓盤（半徑 a，軸上 h）</td><td>E = (ρ<sub>s</sub>/2ε<sub>0</sub>)[1 − h/√(a²+h²)]</td><td>沿軸，h→0 得 ρ<sub>s</sub>/2ε<sub>0</sub></td></tr>
           <tr><td>圓環（半徑 a，軸上 z）</td><td>E = ρ<sub>ℓ</sub>az / [2ε<sub>0</sub>(a²+z²)<sup>3/2</sup>]</td><td>z=0 時為 0（對稱）</td></tr>
@@ -115,15 +115,15 @@ from problems import P, MATHBOX  # 19 題與數學工具箱
 EN_TEXT = {
 "4.1": "A cube 2 m on a side is located in the first octant in a Cartesian coordinate system with one of its corners at the origin. Find the total charge contained in the cube if the charge density is given by ρ<sub>v</sub> = xy²e<sup>−2z</sup> (mC/m³).",
 "4.3": "Find the total charge contained in a round-top cone defined by R ≤ 2 m and 0 ≤ θ ≤ π/4 given that ρ<sub>v</sub> = 10R²cos²θ (mC/m³).",
-"4.7": "If <b>J</b> = <b>R̂</b>5/R (A/m²), find I through the surface R = 5 m.",
+"4.7": "If <b>J</b> = <b>[HAT:R]</b>5/R (A/m²), find I through the surface R = 5 m.",
 "4.9": "A circular beam of charge of radius a consists of electrons moving with a constant speed u along the +z direction. The beam's axis is coincident with the z axis and the electron charge density is given by ρ<sub>v</sub> = −cr² (C/m³), where c is a constant and r is the radial distance from the axis of the beam. (a) Determine the charge density per unit length. (b) Determine the current crossing the z-plane.",
 "4.11": "A square with sides of 2 m has a charge of 40 μC at each of its four corners. Determine the electric field at a point 5 m above the center of the square.",
 "4.13": "Charge q<sub>1</sub> = 6 μC is located at (1 cm, 1 cm, 0) and charge q<sub>2</sub> is located at (0, 0, 4 cm). What should q<sub>2</sub> be so that <b>E</b> at (0, 2 cm, 0) has no y component?",
 "4.15": "Electric charge is distributed along an arc located in the x–y plane and defined by r = 2 cm and 0 ≤ φ ≤ π/4. If ρ<sub>ℓ</sub> = 5 (μC/m), find <b>E</b> at (0,0,z) and then evaluate it at (a) the origin, (b) z = 5 cm, and (c) z = −5 cm.",
 "4.17": "Repeat Example 4-5 for the circular disk of charge of radius a, but in the present case, assume the surface charge density to vary with r as ρ<sub>s</sub> = ρ<sub>s0</sub>r² (C/m²), where ρ<sub>s0</sub> is a constant.",
 "4.19": "Three infinite lines of charge, all parallel to the z axis, are located at the three corners of the kite-shaped arrangement shown in Fig. P4.19. If the two right triangles are symmetrical and of equal corresponding sides, show that the electric field is zero at the origin.",
-"4.23": "Repeat Problem 4.22 for <b>D</b> = <b>x̂</b>xy³z³ (C/m²). <span class=\"ref\">[4.22: (a) ρ<sub>v</sub> by applying Eq. (4.26), (b) the total charge Q enclosed in a cube 2 m on a side, located in the first octant with three of its sides coincident with the x, y, and z axes and one of its corners at the origin, and (c) the total charge Q in the cube, obtained by applying Eq. (4.29).]</span>",
-"4.25": "The electric flux density inside a dielectric sphere of radius a centered at the origin is given by <b>D</b> = <b>R̂</b>ρ<sub>0</sub>R (C/m²), where ρ<sub>0</sub> is a constant. Find the total charge inside the sphere.",
+"4.23": "Repeat Problem 4.22 for <b>D</b> = <b>[HAT:x]</b>xy³z³ (C/m²). <span class=\"ref\">[4.22: (a) ρ<sub>v</sub> by applying Eq. (4.26), (b) the total charge Q enclosed in a cube 2 m on a side, located in the first octant with three of its sides coincident with the x, y, and z axes and one of its corners at the origin, and (c) the total charge Q in the cube, obtained by applying Eq. (4.29).]</span>",
+"4.25": "The electric flux density inside a dielectric sphere of radius a centered at the origin is given by <b>D</b> = <b>[HAT:R]</b>ρ<sub>0</sub>R (C/m²), where ρ<sub>0</sub> is a constant. Find the total charge inside the sphere.",
 "4.27": "An infinitely long cylindrical shell extending between r = 1 m and r = 3 m contains a uniform charge density ρ<sub>v0</sub>. Apply Gauss's law to find <b>D</b> in all regions.",
 "4.30": "A square in the x–y plane in free space has a point charge of +Q at corner (a/2, a/2), the same at corner (a/2, −a/2), and a point charge of −Q at each of the other two corners. (a) Find the electric potential at any point P along the x axis. (b) Evaluate V at x = a/2.",
 "4.32": "A circular ring of charge of radius a lies in the x–y plane and is centered at the origin. Assume also that the ring is in air and carries a uniform density ρ<sub>ℓ</sub>. (a) Show that the electrical potential at (0,0,z) is given by V = ρ<sub>ℓ</sub>a/[2ε<sub>0</sub>(a²+z²)<sup>1/2</sup>]. (b) Find the corresponding electric field <b>E</b>.",

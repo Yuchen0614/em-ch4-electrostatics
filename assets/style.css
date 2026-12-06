@@ -114,7 +114,8 @@ section{margin-top:40px;scroll-margin-top:80px}
 .il{display:inline-flex;flex-direction:column;font-size:.6em;line-height:1.08;vertical-align:.62em;margin-right:.08em;text-align:left}
 .il sup,.il sub{font-size:1em;line-height:1.08}
 .vec{font-weight:700;font-style:italic}
-.hat:after{content:"\0302";position:absolute;margin-left:-.02em;font-size:.95em}
+.hat{display:inline-block;position:relative;font-style:normal}
+.hat:after{content:"\0302";position:absolute;left:50%;top:-0.72em;transform:translateX(-50%);font-size:1em;line-height:1;pointer-events:none}
 
 /* ---------- figure ---------- */
 figure{margin:16px 0;text-align:center}

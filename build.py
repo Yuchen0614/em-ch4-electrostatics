@@ -51,8 +51,11 @@ PLAN = [
 ]
 
 
+def fixhat(s):
+    return s.replace("[HAT:z]", '<span class="hat">z</span>').replace("[HAT:R]", '<span class="hat">R</span>').replace("[HAT:x]", '<span class="hat">x</span>').replace("[HAT:y]", '<span class="hat">y</span>').replace("[HAT:r]", '<span class="hat">r</span>')
+
 def esc(s):
-    return s
+    return fixhat(s)
 
 
 CSS = io.open(os.path.join(HERE, "assets", "style.css"), encoding="utf-8").read()
@@ -337,6 +340,9 @@ foot = f"""
 
 head = head.replace("@@CSS@@", CSS)
 html = head + hero + dist + plan + t24html + fml + gl + mb + secs + probs + cheat + foot
+
+import re as _re
+html = _re.sub(r"\[HAT:([A-Za-z])\]", lambda m: '<span class="hat">' + m.group(1) + "</span>", html)
 
 with io.open(OUT, "w", encoding="utf-8") as f:
     f.write(html)

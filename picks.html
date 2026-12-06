@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>考前押題 9 題｜歷屆考法 × 猜題邏輯 × 詳解</title>
+<style>
+:root{
+  --bg:#f7f5f0; --card:#fff; --ink:#15171c; --ink2:#3d4249; --muted:#6f7683;
+  --line:#e6e2d9; --acc:#0d6b64; --acc-l:#e6f2f0; --amber:#b7791f; --star:#d97706; --red:#b3402a;
+  --serif:Cambria,Georgia,serif;
+  --sans:"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;font-size:16px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 22px 80px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:26px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--star),var(--acc))}
+.kicker{font-size:11px;letter-spacing:.15em;color:var(--star);font-weight:800;text-transform:uppercase}
+.hero h1{margin:4px 0 6px;font-size:26px}
+.hero p{margin:0;color:var(--muted);font-size:14px}
+nav.back{font-size:13px;margin-bottom:14px}
+nav.back a{color:var(--acc);text-decoration:none;font-weight:600}
+section{margin-top:34px}
+h2{font-size:20px;border-bottom:2px solid var(--line);padding-bottom:8px;display:flex;gap:10px;align-items:baseline}
+h2 .n{font-size:12px;color:#fff;background:var(--acc);border-radius:6px;padding:2px 8px;font-weight:700;letter-spacing:.04em}
+h3{font-size:16px;margin:18px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:12px}
+.ev{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.ev:last-child{border-bottom:none}
+.ev .q{font-weight:800;color:var(--acc);font-family:var(--serif)}
+.ev .d b{color:var(--ink)}
+.rule{display:flex;gap:10px;margin:10px 0;font-size:15px}
+.rule .rn{flex:0 0 26px;height:26px;border-radius:50%;background:var(--acc-l);color:var(--acc);font-weight:800;display:grid;place-items:center;font-size:13px}
+.rule p{margin:2px 0 0}
+.evi{font-size:13.5px;color:var(--muted);margin:2px 0 0 36px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);letter-spacing:.04em;background:var(--bg)}
+.skip td:first-child{font-family:var(--serif);font-weight:700;color:var(--red);white-space:nowrap}
+
+/* 題卡 */
+.pick{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:16px;overflow:hidden}
+.pick.top{border-left:4px solid var(--star)}
+.pick.r2{border-left:4px solid var(--line)}
+.ph{display:flex;align-items:baseline;gap:10px;padding:14px 20px 0;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:800;background:var(--star);color:#fff;border-radius:6px;padding:3px 10px}
+.badge.r2{background:transparent;color:var(--star);border:1.5px solid var(--star)}
+.ph .no{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--acc)}
+.ph .sec{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 7px}
+.ph .ti{font-weight:700;font-size:16px}
+.qen{margin:10px 20px 0;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--acc);
+  border-radius:9px;padding:11px 14px;font-family:var(--serif);font-size:15px;line-height:1.7;color:var(--ink2)}
+.qen .lab{font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;color:var(--acc);font-weight:800;margin-right:6px}
+.qcn{margin:8px 20px 0;font-size:14.5px;color:var(--muted)}
+.qcn .lab{font-size:9.5px;letter-spacing:.14em;color:var(--muted);font-weight:800;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:6px}
+.core{margin:12px 20px 0;font-family:var(--serif);font-size:15.5px;background:var(--acc-l);
+  border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:9px 13px;line-height:1.8}
+.steps{margin:12px 20px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding-left:30px;margin:7px 0;font-size:15px;color:var(--ink2)}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:3px;width:20px;height:20px;
+  border-radius:50%;background:var(--acc-l);color:var(--acc);font-size:12px;font-weight:800;display:grid;place-items:center}
+.steps .why{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.steps .why:before{content:"↳ 原因：";color:var(--acc);font-weight:700}
+.ans{margin:12px 20px 16px;background:var(--acc);color:#fff;border-radius:9px;padding:10px 14px;
+  font-family:var(--serif);font-size:15.5px;line-height:1.7}
+.ans b{font-family:var(--sans);font-size:10px;letter-spacing:.14em;opacity:.85;display:block;margin-bottom:2px}
+.trap{margin:0 20px 16px;font-size:13.5px;color:var(--amber);background:color-mix(in srgb,var(--amber) 8%,transparent);
+  border:1px dashed color-mix(in srgb,var(--amber) 35%,transparent);border-radius:8px;padding:8px 12px}
+.trap b{color:var(--red)}
+.timechip{margin-left:auto;font-size:12px;color:var(--muted)}
+.linkrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;border:1.5px solid var(--acc);color:var(--acc);border-radius:10px;padding:9px 18px;
+  font-weight:700;text-decoration:none;font-size:14.5px}
+.btn.fill{background:var(--acc);color:#fff}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="back"><a href="index.html">← 回 19 題主站</a></nav>
+
+<div class="hero">
+  <div class="kicker">Prediction Sheet · Ch.4 Electrostatics</div>
+  <h1>考前押題 9 題</h1>
+  <p>歷屆考法 → 猜題邏輯 → 不考名單與原因 → 每題中英題目＋逐步詳解。最下方有模擬考（隨機抽題、無圖、計時）。</p>
+</div>
+
+<!-- ================= 歷屆考法 ================= -->
+<section id="history">
+<h2><span class="n">1</span>上屆四次考試實際怎麼考</h2>
+<p style="font-size:14.5px;color:var(--ink2)">把老師公告的四次範圍，跟課本 8e 的星號題逐一比對（星號＝附錄 E 有答案＝他的題庫）：</p>
+<div class="card">
+  <div class="ev"><span class="q">Q1 9/21</span><span class="d"><b>範圍 1-1~1-6，星號 5 顆全出</b>。<b>1-2×2</b>（波參數計算：1.6 海波、1.10 波長）、<b>1-3</b>（1.12 相位領落）、<b>1-4</b>（1.14 衰減常數）、<b>1-5</b>（1.23 複數 ln）。全都是「兩三行出數字」的短計算。</span></div>
+  <div class="ev"><span class="q">Q2 10/12</span><span class="d"><b>範圍 1-7~2-6，星號 9 顆全出</b>。<b>1-6</b>（1.26 相量 RC）、<b>2-2×2</b>（2.4、2.8 線參數）、<b>2-3×2</b>（2.14 無失真、2.16 反求 RLGC）、<b>2-5</b>（2.10 微帶設計）、<b>2-6×3</b>（2.18 同軸幾何、2.21 駐波反求 Z<sub>L</sub>、2.23 最小駐波比）。→ 同節出 2~3 題從這場開始。</span></div>
+  <div class="ev"><span class="q">Q3 10/27</span><span class="d"><b>範圍 2-7、2-9、3-1~3-3(柱)，星號 11 顆全出</b>。<b>2-7×2</b>（2.27、2.35 輸入阻抗）、<b>2-8×2</b>（2.37 短路線、2.39 四分之一波）、<b>2-9</b>（2.44 功率流）、<b>3-1×5</b>（3.9/3.11/3.13/3.15/3.17 五題全出）、<b>3-3</b>（3.30）。</span></div>
+  <div class="ev"><span class="q">Q4 11/16</span><span class="d"><b>範圍 3-3(球)~3-7，星號 11 顆全出</b>。<b>3-1×5、3-3</b> 與 Q3 <b>一模一樣原題重出</b>（6 題重複！）、再加 <b>3-4×3</b>（3.38/3.40/3.43 梯度與方向導數）、<b>3-5×2</b>（3.47 反求場、3.50 散度定理）。</span></div>
+</div>
+</section>
+
+<!-- ================= 猜題邏輯 ================= -->
+<section id="logic">
+<h2><span class="n">2</span>從上面推出的五條規律＝猜題邏輯</h2>
+<div class="card">
+  <div class="rule"><span class="rn">1</span><div><b>每個有星號的節，至少出一題，四場全中、從不跳節。</b><p class="evi">反例：1-1 沒有星號題 → Q1 完全沒出 1-1 的題目。老師是「在星號池裡按節鋪滿」，不是隨機抽。</p></div></div>
+  <div class="rule"><span class="rn">2</span><div><b>同節會整批出。</b><p class="evi">2-6 一次三題、3-1 一次五題。所以押題不能只押「每節一題」，要連同節第二題一起備。</p></div></div>
+  <div class="rule"><span class="rn">3</span><div><b>題量遞增：5 → 9 → 11 → 11 顆星。</b><p class="evi">你們這屆把四場壓成一場（4-1~4-6），Ch4 星號密度又是全課本最高（19/47=40%）→ 合理推估 6~9 題、每節 1~2 題。</p></div></div>
+  <div class="rule"><span class="rn">4</span><div><b>範圍重疊的節，原題直接重考。</b><p class="evi">Q3→Q4 重疊 3-1~3-3，六題一字未改。→ 考前把同節的題型練熟，比猜新題划算。</p></div></div>
+  <div class="rule"><span class="rn">5</span><div><b>口味：短算式、正逆運算、附錄 E 可驗證；不考操作型。</b><p class="evi">Smith Chart（2-10~2-12 的 8 顆星）四場都沒考 → 他避開看圖畫圖的操作題。2.16 是 2.4/2.8 的逆運算 → 他喜歡「同一技能正反各考一次」。</p></div></div>
+</div>
+<p style="font-size:14px;color:var(--muted);margin-top:10px">⚠ 樣本只有四場、同一個老師。「每節覆蓋」「重疊重出」兩條很硬；「剛好出哪一題」終究是機率。所以下面每題都附完整解法 —— 就算換題，同節技能是同一套。</p>
+</section>
+
+<!-- ================= 不考名單 ================= -->
+<section id="skip">
+<h2><span class="n">3</span>剩下的 10 題為什麼先放</h2>
+<p style="font-size:14.5px;color:var(--ink2)">不是「不會考」，是<b>投報率低</b>：出現機率 × 你寫對的機率。時間不夠時，這些先只練「第一步」。</p>
+<div class="card">
+<table>
+<tr><th>題</th><th>原因</th><th>萬一考了，最小保命動作</th></tr>
+<tr class="skip"><td>4.19</td><td>純對稱證明題，對錯一刀切、沒有部分分；上屆考的全是「可算出數字」的題</td><td>寫出「兩腰 y 分量抵消、−2ρ<sub>ℓ</sub> 大小恰好相等」三行即可得基本分</td></tr>
+<tr class="skip"><td>4.34</td><td>長積分 ln 整理，一個負號錯全題報廢，9 分鐘內寫對機率低</td><td>寫出 V=∫ρ<sub>ℓ</sub>dz′/4πε<sub>0</sub>√(b²+z′²) 和標準積分公式就有部分分</td></tr>
+<tr class="skip"><td>4.37</td><td>雙線電位要「定零點」概念＋兩個 ln，太長；技能已被 4.39 覆蓋</td><td>寫出單線 V=(ρ<sub>ℓ</sub>/2πε<sub>0</sub>)ln(r<sub>0</sub>/r) 和疊加式</td></tr>
+<tr class="skip"><td>4.17</td><td>ρ<sub>s</sub>∝r² 的積分要代換 u=r²+h²，數學地雷；對稱觀念已被 4.11/4.32 覆蓋</td><td>寫出環帶 dq=2πρ<sub>s0</sub>r³dr 和 dE<sub>z</sub> 的積分式</td></tr>
+<tr class="skip"><td>4.15</td><td>圓弧積分 r̂ 不能提出積分號，符號極易錯；(b)(c) 還要重算兩次</td><td>(a) 至少寫出 d<b>E</b>=kρ<sub>ℓ</sub>dφ/a·(−r̂) 與 a=0.02</td></tr>
+<tr class="skip"><td>4.9</td><td>密度 −cr² 冷門；(b) 電流方向要負號；同節 4.1/4.3/4.7 都是更乾淨的考法</td><td>(a) 寫出 ∫₀ᵃ(−cr²)(2πr)dr</td></tr>
+<tr class="skip"><td>4.7</td><td>一行就結束（J×4πR²），撐不起大題，比較可能當小題夾在其他題裡</td><td>記住答案 314.2 A 的來源：J(R=5)=1 × 4π(25)</td></tr>
+<tr class="skip"><td>4.25</td><td>同樣一行（4πρ<sub>0</sub>a³），太短；已被 4.27 分區題覆蓋同節技能</td><td>高斯面取 R=a：Q=D(a)·4πa²</td></tr>
+<tr class="skip"><td>4.39</td><td>原備位第三名，但 4-5 有 4.32/4.30 兩顆更好的星；技能（ln(r₂/r₁)）與 4.37 重疊</td><td>背 V<sub>AB</sub>=(ρ<sub>ℓ</sub>/2πε<sub>0</sub>)ln(r<sub>B</sub>/r<sub>A</sub>)，分子放終點</td></tr>
+<tr class="skip"><td>4.13 已在二輪</td><td>—</td><td>—</td></tr>
+</table>
+<p style="font-size:13.5px;color:var(--muted)">註：4.13 在二輪名單內，所以未考清單實為 9 題 + 4.13 已收錄。若考卷一節出三題（如上屆 2-6），最先遞補的是 <b>4.25</b>（一行）與 <b>4.7</b>（一行）——它們短，適合當小題。</p>
+</div>
+</section>
+
+<section id="picks"><h2><span class="n">4</span>押題 9 題：題目（中英）＋逐步詳解</h2><div class="pick top" id="p411"><div class="ph"><span class="badge ">押 1</span><span class="no">4.11</span><span class="sec">§4-3</span><span class="ti">四電荷對稱疊加</span><span class="timechip">⏱ 約 7 分</span></div><div class="qen"><span class="lab">ORIGINAL · EN</span>A square with sides of 2 m has a charge of 40 μC at each of its four corners. Determine the electric field at a point 5 m above the center of the square.</div><div class="qcn"><span class="lab">中文</span>邊長 2 m 的正方形四角各放 40 μC，求中心正上方 5 m 處的電場。</div><div class="core">四個電荷各產生一個電場，總場是<b>向量相加</b>。因為四角對稱，水平分量兩兩抵消，只剩垂直方向 —— 所以這題只要算一個方向。</div><ol class="steps"><li>先算距離：中心到角的水平距離 = 半對角線 = √2 m，垂直 5 m → R = √((√2)²+5²) = √27 = 5.196 m。<span class="why">邊長 2 m 的正方形對角線是 2√2，一半就是 √2。這是「水平」距離，不是 1 m 也不是 2 m。</span></li><li>每個電荷在 P 點的場，垂直分量 = kQ/R² × (5/R)。<span class="why">場的方向是沿著「電荷 → P」，我們只要垂直那份，所以乘 cosα = 鄰邊/斜邊 = 5/R。</span></li><li>四個相加：E = 4 × (9×10⁹ × 40×10⁻⁶ / 27) × (5/5.196) = 5.12×10⁴ V/m。<span class="why">水平分量兩兩抵消，所以四個的垂直分量直接乘 4；方向朝上（ẑ）。</span></li></ol><div class="ans"><b>ANSWER</b><b>E</b> = <b>ẑ</b> 51.2 kV/m（向上）</div><div class="trap">⚠ 最容易錯的就是水平距離：正方形邊長 2 m，電荷到中心的水平距離是<b>半對角線 √2 m</b>。用成 √(2²+5²) 或 √(1²+5²) 都會錯。</div></div><div class="pick top" id="p427"><div class="ph"><span class="badge ">押 2</span><span class="no">4.27</span><span class="sec">§4-4</span><span class="ti">圓柱殼分區</span><span class="timechip">⏱ 約 7 分</span></div><div class="qen"><span class="lab">ORIGINAL · EN</span>An infinitely long cylindrical shell extending between r = 1 m and r = 3 m contains a uniform charge density ρ<sub>v0</sub>. Apply Gauss's law to find <b>D</b> in all regions.</div><div class="qcn"><span class="lab">中文</span>無限長圓柱殼 1 ≤ r ≤ 3 m，均勻體密度 ρ<sub>v0</sub>。求各區域的 <b>D</b>。</div><div class="core">圓柱對稱 → 用<b>同軸圓柱</b>當高斯面。訣竅是：高斯面半徑 r 不同，「裡面裝多少電荷」就不同，所以要分三段討論。</div><ol class="steps"><li>取半徑 r、長 L 的同軸圓柱面：D × 2πrL = Q<sub>enc</sub>。<span class="why">側面積 2πrL；上下兩個底面 D 與面平行、沒有通量，所以只剩側面。</span></li><li>r < 1：裡面是空的 → Q<sub>enc</sub> = 0 → D = 0。<span class="why">殼還沒開始，裡面沒有電荷。</span></li><li>1 < r < 3：Q<sub>enc</sub> = ρ<sub>v0</sub> × 殼的體積 = ρ<sub>v0</sub>π(r² − 1²)L → D = r̂ρ<sub>v0</sub>(r²−1)/(2r)。<span class="why">「殼的體積」是 πr²L 扣掉 π(1)²L，不是整個 πr²L。這是本題最大陷阱。</span></li><li>r ≥ 3：整個殼都在裡面，Q<sub>enc</sub> = ρ<sub>v0</sub>π(9−1)L → D = r̂4ρ<sub>v0</sub>/r。<span class="why">出了殼之後裡面裝的電荷固定了，所以 D 開始隨 1/r 變小。</span></li></ol><div class="ans"><b>ANSWER</b><b>r < 1</b>　D = 0<br><b>1 ≤ r ≤ 3</b>　D = <b>r̂</b> <span class="fr"><span class="nu">ρ<sub>v0</sub>(r²−1)</span><span class="de">2r</span></span><br><b>r ≥ 3</b>　D = <b>r̂</b> <span class="fr"><span class="nu">4ρ<sub>v0</sub></span><span class="de">r</span></span></div><div class="trap">⚠ 三個區域一定要分開寫，這是配分點。只寫一個區域，就算答案對也拿不到分。</div></div><div class="pick top" id="p41"><div class="ph"><span class="badge ">押 3</span><span class="no">4.1</span><span class="sec">§4-2</span><span class="ti">體電荷積分</span><span class="timechip">⏱ 約 5 分</span></div><div class="qen"><span class="lab">ORIGINAL · EN</span>A cube 2 m on a side is located in the first octant in a Cartesian coordinate system with one of its corners at the origin. Find the total charge contained in the cube if the charge density is given by ρ<sub>v</sub> = xy²e<sup>−2z</sup> (mC/m³).</div><div class="qcn"><span class="lab">中文</span>邊長 2 m 的立方體放在第一卦限（一角在原點），ρ<sub>v</sub> = xy²e<sup>−2z</sup> (mC/m³)，求總電荷。</div><div class="core">電荷密度 ρ<sub>v</sub> 的意思是「每 1 立方公尺裝了多少庫侖」。要算一整塊的總電荷，就是把每個小方塊 <span class="m">dx dy dz</span> 裡的電荷加起來 —— 加到無限多小塊，就是積分。</div><ol class="steps"><li>先寫出「一小塊的電荷」：dq = ρ<sub>v</sub> dυ = xy²e<sup>−2z</sup> dx dy dz，三個方向的範圍都是 0→2。<span class="why">密度是「每單位體積」的量，所以要乘上體積元素才會變成電荷。</span></li><li>把三重積分拆成三個單積分相乘：∫x dx × ∫y² dy × ∫e<sup>−2z</sup> dz。<span class="why">因為密度可以寫成 (x)(y²)(e<sup>−2z</sup>) 三個互不相干的因子；如果出現 xy 這種「黏在一起」的項就不能拆。</span></li><li>各自算：∫₀²x dx = 2、∫₀²y²dy = 8/3、∫₀²e<sup>−2z</sup>dz = (1−e<sup>−4</sup>)/2 = 0.4908。<span class="why">∫e<sup>az</sup>dz = e<sup>az</sup>/a，這裡 a = −2，再把 0 與 2 代入相減。</span></li><li>相乘：2 × 2.667 × 0.491 = 2.62 (mC)。<span class="why">單位跟著密度走：mC/m³ × m³ 還是 mC。</span></li></ol><div class="ans"><b>ANSWER</b>Q = 2.62 mC</div><div class="trap">⚠ 三個積分的上下限都一樣（0→2）才可以這樣拆。只要有一個方向範圍不同，就得老實做三重積分。</div></div><div class="pick top" id="p432"><div class="ph"><span class="badge ">押 4</span><span class="no">4.32</span><span class="sec">§4-5</span><span class="ti">環電位 → 微分求 E</span><span class="timechip">⏱ 約 7 分</span></div><div class="qen"><span class="lab">ORIGINAL · EN</span>A circular ring of charge of radius a lies in the x–y plane and is centered at the origin. Assume also that the ring is in air and carries a uniform density ρ<sub>ℓ</sub>. (a) Show that the electrical potential at (0,0,z) is given by V = ρ<sub>ℓ</sub>a/[2ε<sub>0</sub>(a²+z²)<sup>1/2</sup>]. (b) Find the corresponding electric field <b>E</b>.</div><div class="qcn"><span class="lab">中文</span>半徑 a 的圓環帶 ρ<sub>ℓ</sub>，求 (a) 軸上 (0,0,z) 的 V；(b) 由 V 求 E。</div><div class="core">圓環上每一點到軸上的 P <b>距離都一樣</b>，所以電位可以直接乘（不用積分）。有了 V 之後再對 z 微分就得到 E —— 比直接積分向量快很多。</div><ol class="steps"><li>環的總電荷 = ρ<sub>ℓ</sub>(2πa)，每一點到 P 的距離都是 √(a²+z²)。<span class="why">這是圓環的對稱性：軸上的點到圓上每一點等距。</span></li><li>V = k(2πaρ<sub>ℓ</sub>)/√(a²+z²) = ρ<sub>ℓ</sub>a/[2ε<sub>0</sub>√(a²+z²)]。<span class="why">V = Σkq/R，因為每個 q 的 R 都一樣，直接乘上總電荷。</span></li><li>E<sub>z</sub> = −dV/dz：把 (a²+z²)<sup>−1/2</sup> 微分得 −z(a²+z²)<sup>−3/2</sup>。<span class="why">E 是電位的負梯度；軸上一維只要對 z 微分。</span></li><li>E = ẑ ρ<sub>ℓ</sub>az/[2ε<sub>0</sub>(a²+z²)<sup>3/2</sup>]。<span class="why">兩個負號相乘變正，方向沿軸；z = 0 時 E = 0，符合對稱。</span></li></ol><div class="ans"><b>ANSWER</b><b>(a)</b>　V = <span class="fr"><span class="nu">ρ<sub>ℓ</sub>a</span><span class="de">2ε<sub>0</sub>√(a²+z²)</span></span><br><b>(b)</b>　<b>E</b> = <b>ẑ</b> <span class="fr"><span class="nu">ρ<sub>ℓ</sub>az</span><span class="de">2ε<sub>0</sub>(a²+z²)<sup>3/2</sup></span></span></div><div class="trap">⚠ 這題的價值在「先 V 後 E」這個策略：V 是純量好加，E 是向量難加。看到「求軸上的 E」可以先想 V。</div></div><div class="pick top" id="p445"><div class="ph"><span class="badge ">押 5</span><span class="no">4.45</span><span class="sec">§4-6</span><span class="ti">中空圓柱電阻</span><span class="timechip">⏱ 約 5 分</span></div><div class="qen"><span class="lab">ORIGINAL · EN</span>Apply the result of Problem 4.44 to find the resistance of a 20 cm long hollow cylinder (Fig. P4.45) made of carbon with σ = 3×10<sup>4</sup> (S/m). <span class="ref">[4.44: a coaxial resistor of length l, inner cylinder radius a with conductivity σ<sub>1</sub>, outer shell a &lt; r &lt; b with σ<sub>2</sub>, capped with conducting plates: R = l/π(σ<sub>1</sub>a² + σ<sub>2</sub>(b² − a²)).]</span></div><div class="qcn"><span class="lab">中文</span>20 cm 長的中空碳圓柱（內半徑 2 cm、外半徑 3 cm，σ = 3×10⁴ S/m），用 4.44 的結果求電阻。</div><div class="core">電阻 = 長度 ÷（導電率 × 導電截面積）。中空圓柱的「導電截面」是<b>環形</b>，所以要扣掉中間的洞。</div><ol class="steps"><li>導電截面 A = π(b² − a²) = π(0.03² − 0.02²) = π × 5×10⁻⁴ = 1.571×10⁻³ m²。<span class="why">電流沿軸流，所以「截面」是垂直軸的那個環：外圓面積減內圓面積。</span></li><li>R = L/(σA) = 0.2/(3×10⁴ × 1.571×10⁻³) = 0.2/47.12。<span class="why">R = L/σA 是均勻截面的標準公式，4.44 只是幫你證明中空也適用。</span></li><li>= 4.24×10⁻³ Ω ≈ 4.2 mΩ。<span class="why">碳的 σ 很大（3×10⁴）、截面也不小，所以電阻只有幾 mΩ —— 這個數量級可以自我檢查。</span></li></ol><div class="ans"><b>ANSWER</b>R = 4.24×10⁻³ Ω ≈ 4.2 mΩ</div><div class="trap">⚠ 題目給的是<b>半徑</b>（2 cm、3 cm），不是直徑。若是直徑要先除以 2，這一點每年都有人錯。</div></div><div class="pick r2" id="p43"><div class="ph"><span class="badge r2">押 6</span><span class="no">4.3</span><span class="sec">§4-2</span><span class="ti">球座標體積分</span><span class="timechip">⏱ 二輪 7 分</span></div><div class="qen"><span class="lab">ORIGINAL · EN</span>Find the total charge contained in a round-top cone defined by R ≤ 2 m and 0 ≤ θ ≤ π/4 given that ρ<sub>v</sub> = 10R²cos²θ (mC/m³).</div><div class="qcn"><span class="lab">中文</span>圓頂錐 R ≤ 2 m、0 ≤ θ ≤ π/4，ρ<sub>v</sub> = 10R²cos²θ (mC/m³)，求總電荷。</div><div class="core">形狀是「一顆球只留 θ ≤ 45° 的圓錐頂」，這種用<b>球座標</b>最省事 —— 因為題目給的限制（R、θ）剛好就是球座標的兩個變數。</div><ol class="steps"><li>先寫球座標的小體積：dυ = R² sinθ dR dθ dφ。<span class="why">球座標的體積不是 dR dθ dφ 而已：半徑越大，同樣角度掃過的面積越大（R²）；緯度越高圓周越小（sinθ）。這兩個就是修正項。</span></li><li>Q = ∫∫∫ 10R²cos²θ · R² sinθ dR dθ dφ，R: 0→2、θ: 0→π/4、φ: 0→2π。<span class="why">把 ρ<sub>v</sub> 乘上 dυ，上下限照題目抄。</span></li><li>三個分開積：∫R⁴dR = 32/5 = 6.4；∫cos²θ sinθ dθ = (1−cos³45°)/3 = 0.2155；∫dφ = 2π。<span class="why">第二個用「令 u = cosθ」，因為 cos²θ·sinθ 正好是 −u²du 的形式；這個技巧值得記。</span></li><li>10 × 6.4 × 0.2155 × 6.283 = 86.65 (mC)。<span class="why">常數 10 提出來，最後一起乘。</span></li></ol><div class="ans"><b>ANSWER</b>Q = 86.65 mC ≈ 86.7 mC</div><div class="trap">⚠ 錐的 θ 上限是 π/4，不是 φ 的。∫cos²θ sinθ dθ = −cos³θ/3 是這題省時間的關鍵。</div></div><div class="pick r2" id="p413"><div class="ph"><span class="badge r2">押 7</span><span class="no">4.13</span><span class="sec">§4-3</span><span class="ti">反解電荷量</span><span class="timechip">⏱ 二輪 8 分</span></div><div class="qen"><span class="lab">ORIGINAL · EN</span>Charge q<sub>1</sub> = 6 μC is located at (1 cm, 1 cm, 0) and charge q<sub>2</sub> is located at (0, 0, 4 cm). What should q<sub>2</sub> be so that <b>E</b> at (0, 2 cm, 0) has no y component?</div><div class="qcn"><span class="lab">中文</span>q<sub>1</sub> = 6 μC 在 (1,1,0) cm，q<sub>2</sub> 在 (0,0,4) cm。求 q<sub>2</sub> 使 (0,2,0) cm 處的 E 沒有 y 分量。</div><div class="core">題目反過來問「q<sub>2</sub> 要多大」。做法是把 y 方向的兩個場寫出來、<b>令相加等於零</b>，解出 q<sub>2</sub>。</div><ol class="steps"><li>先寫向量 R = 場點 − 源點：R<sub>1</sub> = (0,2,0)−(1,1,0) = (−1,1,0) cm；R<sub>2</sub> = (0,2,0)−(0,0,4) = (0,2,−4) cm。<span class="why">庫命定律用的一定是「從電荷指向場點」的向量；方向寫反，整個正負號都會錯。</span></li><li>E<sub>y1</sub> = k q<sub>1</sub>·R<sub>1y</sub>/|R<sub>1</sub>|³ = 8.99×10⁹ × 6×10⁻⁶ × 0.01 / (0.01414)³ = 1.91×10⁸ V/m。<span class="why">點電荷場是 kq<b>R</b>/|R|³；只看 y 分量就只取 R 的 y 分量。cm 一定要先換成 m（0.01、0.01414）。</span></li><li>E<sub>y2</sub> = k q<sub>2</sub> × 0.02 / (0.04472)³，令 E<sub>y1</sub> + E<sub>y2</sub> = 0。<span class="why">「沒有 y 分量」= 兩個 y 分量大小相等、方向相反，所以要相加為零。</span></li><li>解出 q<sub>2</sub> = −9.49×10⁻⁵ C ≈ −94.7 μC。<span class="why">負號代表電荷是負的 —— 它才能產生和 q<sub>1</sub> 相反的 y 方向場。</span></li></ol><div class="ans"><b>ANSWER</b>q<sub>2</sub> ≈ −94.7 μC（書上 −94.69，差在 1/4πε₀ 取值）</div><div class="trap">⚠ x、z 分量完全不用管；只需要讓 y 方向抵銷。R 一定用公尺，cm 直接代會差 10⁶ 倍。</div></div><div class="pick r2" id="p423"><div class="ph"><span class="badge r2">押 8</span><span class="no">4.23</span><span class="sec">§4-4</span><span class="ti">散度 + 表面積分</span><span class="timechip">⏱ 二輪 7 分</span></div><div class="qen"><span class="lab">ORIGINAL · EN</span>Repeat Problem 4.22 for <b>D</b> = <b>x̂</b>xy³z³ (C/m²). <span class="ref">[4.22: (a) ρ<sub>v</sub> by applying Eq. (4.26), (b) the total charge Q enclosed in a cube 2 m on a side, located in the first octant with three of its sides coincident with the x, y, and z axes and one of its corners at the origin, and (c) the total charge Q in the cube, obtained by applying Eq. (4.29).]</span></div><div class="qcn"><span class="lab">中文</span><b>D</b> = <b>x̂</b>xy³z³ (C/m²)。求 (a) ρ<sub>v</sub>；(b) 邊長 2 m、位於第一卦限的立方體內總電荷 Q；(c) 用表面積分再算一次 Q。</div><div class="core">「給 <b>D</b> 求電荷」有兩條路：① 微分（取散度得到 ρ<sub>v</sub> 再積分）② 積分（算 <b>D</b> 穿過六個面的通量）。題目要你兩條都做，答案必須一樣 —— 這就是高斯定律的驗算。</div><ol class="steps"><li>(a) ρ<sub>v</sub> = ∇·<b>D</b> = ∂D<sub>x</sub>/∂x + ∂D<sub>y</sub>/∂y + ∂D<sub>z</sub>/∂z = ∂(xy³z³)/∂x = y³z³。<span class="why">散度就是「每個方向各自微分再相加」。這裡只有 x 分量，所以只微 x；y、z 當常數。</span></li><li>(b) Q = ∫∫∫ y³z³ dυ = 2 × (2⁴/4) × (2⁴/4) = 2 × 4 × 4 = 32 C。<span class="why">密度可拆成 1·y³·z³，三個變數分開積；∫₀²y³dy = 16/4 = 4。</span></li><li>(c) 六個面只有 x = 2 那面有通量（x = 0 那面 D<sub>x</sub> = 0）：Q = ∫∫2y³z³ dy dz = 2×4×4 = 32 C。<span class="why"><b>D</b> 只有 x 分量，所以上下前後四個面 D 與面平行、沒有通量；只剩左右兩面，其中一面是 0。</span></li></ol><div class="ans"><b>ANSWER</b><b>(a)</b>　ρ<sub>v</sub> = y³z³ (C/m³)<br><b>(b)</b>　Q = 32 C<br><b>(c)</b>　Q = 32 C（與 (b) 一致 ✓）</div><div class="trap">⚠ 兩條路算出來一定要一樣，這正是題目要你驗證的事。如果只算一種，配分只拿一半。</div></div><div class="pick r2" id="p430"><div class="ph"><span class="badge r2">押 9</span><span class="no">4.30</span><span class="sec">§4-5</span><span class="ti">四電荷電位</span><span class="timechip">⏱ 二輪 6 分</span></div><div class="qen"><span class="lab">ORIGINAL · EN</span>A square in the x–y plane in free space has a point charge of +Q at corner (a/2, a/2), the same at corner (a/2, −a/2), and a point charge of −Q at each of the other two corners. (a) Find the electric potential at any point P along the x axis. (b) Evaluate V at x = a/2.</div><div class="qcn"><span class="lab">中文</span>正方形（邊長 a）在 x-y 平面：+Q 在 (a/2, ±a/2)，−Q 在 (−a/2, ±a/2)。(a) 求 x 軸上 V；(b) 求 x = a/2 的 V。</div><div class="core">電位是<b>純量</b>（只有大小、沒有方向），所以四個電荷的貢獻直接加起來就好 —— 這是它比電場好算的地方，不用做向量分解。</div><ol class="steps"><li>四個距離：到兩個 +Q 都是 R<sub>1</sub> = √((x−a/2)² + (a/2)²)，到兩個 −Q 都是 R<sub>2</sub> = √((x+a/2)² + (a/2)²)。<span class="why">x 軸上的點是 (x,0)，到 (a/2, a/2) 的距離就是畢氏定理：水平差 (x−a/2)、垂直差 a/2。</span></li><li>V(x) = 2kQ/R<sub>1</sub> − 2kQ/R<sub>2</sub>。<span class="why">同號的兩個相加、異號的兩個相減；V = Σkq/R，因為是純量所以直接加。</span></li><li>x = a/2 代入：R<sub>1</sub> = a/2、R<sub>2</sub> = a√5/2 → V = 2kQ(2/a − 2/(a√5))。<span class="why">x = a/2 時剛好站在 +Q 的正下方（距離最短 a/2），所以那一項最大。</span></li><li>整理成 V = 0.553 Q/(πε<sub>0</sub>a)。<span class="why">把 k = 1/(4πε<sub>0</sub>) 代入，2 × 2 = 4，4/(4π) = 1/π。</span></li></ol><div class="ans"><b>ANSWER</b>V = 0.553 <span class="fr"><span class="nu">Q</span><span class="de">πε<sub>0</sub>a</span></span>　（≈ 0.55 Q/πε<sub>0</sub>a）</div><div class="trap">⚠ 「到電荷的距離」要一個一個算，四個都要。x = a/2 時有一項特別小（a/2），別漏掉。</div></div></section>
+
+<div class="linkrow">
+  <a class="btn fill" href="exam.html">▶ 開始模擬考（隨機 5 題・無圖・計時）</a>
+  <a class="btn" href="sheet.pdf">⬇ 兩頁 A4 速查 PDF</a>
+  <a class="btn" href="index.html">← 回 19 題主站</a>
+</div>
+
+<footer>推論基礎：老師公告之四場範圍 × 課本 8e 附錄 E 星號題還原。押題是機率不是保證。</footer>
+</div>
+</body>
+</html>

@@ -1,302 +1,701 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-theme="light">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>電磁學 Ch.4 下 ｜ 4-7~4-10 ｜ 12/22 考試</title>
+<title>Ch.4 下 ｜ 4-7~4-10 ｜ 12/22 考前複習</title>
 <style>
 :root{
-  --bg:#f7f5f0; --card:#fff; --ink:#15171c; --ink2:#3d4249; --muted:#6f7683;
-  --line:#e6e2d9; --acc:#0d6b64; --acc-l:#e6f2f0; --amber:#b7791f; --star:#d97706;
-  --serif:Cambria,"Source Serif 4",Georgia,"Times New Roman","Noto Serif TC",serif;
+  --bg:#f6f4ef; --card:#fff; --ink:#14171d; --ink2:#3c4250; --mut:#737b89;
+  --line:#e6e1d6; --line2:#efece3;
+  --s7:#b7791f; --s7b:#fdf3e2;
+  --s8:#0d6b64; --s8b:#e4f2f0;
+  --s9:#2557c7; --s9b:#e9eefc;
+  --s10:#7443d1; --s10b:#f0eafc;
+  --hot:#c2410c;
+  --serif:Cambria,"Times New Roman",Georgia,"Noto Serif TC",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;
+  --mono:"Cascadia Mono",Consolas,monospace;
+  --sh:0 1px 2px rgba(20,23,29,.04),0 8px 24px -12px rgba(20,23,29,.16);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75}
-a{color:var(--acc);text-decoration:none}
-h1,h2,h3{margin:0;line-height:1.35}
-.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 20px;
-  background:rgba(247,245,240,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top b{color:var(--acc)}
-.top .sp{flex:1}
-.top a{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:9px;padding:4px 10px}
-.wrap{max-width:960px;margin:0 auto;padding:26px 22px 90px}
-.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:22px;
-  position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--acc),#57b8ad,var(--amber))}
-.kicker{font-size:11px;letter-spacing:.15em;color:var(--acc);font-weight:800}
-.hero h1{font-size:27px;margin:4px 0 4px}
-.hero p.sub{margin:0;color:var(--muted);font-size:14.5px}
-.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
-.meta div{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:9px 12px}
-.meta dt{font-size:11px;color:var(--muted);letter-spacing:.05em}
-.meta dd{margin:0;font-weight:700;font-size:15px}
-.meta dd small{font-weight:500;color:var(--muted);font-size:12px}
-section{margin-top:34px}
-.sh{display:flex;align-items:flex-end;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
-.sh .num{font-family:var(--serif);font-size:12.5px;font-weight:700;color:#fff;background:var(--acc);border-radius:7px;padding:2px 8px}
-.sh h2{font-size:20px;flex:1}
-.sh .cnt{font-size:12px;color:var(--muted);white-space:nowrap}
-.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px 20px}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:11px}
-.f{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
-.f .lab{font-size:11px;color:var(--muted);margin-bottom:4px}
-.f .eq{font-family:var(--serif);font-size:15.5px;line-height:1.85}
-.f.key{border-color:rgba(13,107,100,.45);background:linear-gradient(180deg,var(--acc-l),transparent 70%)}
-.m{font-family:var(--serif)}
-.eq.b{display:block;text-align:center;font-size:16px;margin:10px 0;padding:9px 8px;background:var(--bg);border-radius:9px;border:1px solid var(--line);overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13.6px;margin:8px 0}
-th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}
-th{font-size:11.5px;color:var(--muted);background:var(--bg)}
-/* problem card */
-.p{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px 18px;margin-top:14px}
-.p .ph{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:6px}
-.p .no{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--acc)}
-.p .sec{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
-.p .tag{font-size:11.5px;background:var(--acc-l);color:var(--acc);border-radius:5px;padding:2px 8px;font-weight:700}
-.p .star{font-size:12px;color:var(--star);font-weight:700}
-.qen{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:9px;padding:10px 13px;
-  font-family:var(--serif);font-size:14.8px;line-height:1.7;margin:8px 0}
-.qen .lab{font-family:var(--sans);font-size:9.5px;letter-spacing:.13em;color:var(--amber);font-weight:800;margin-right:6px}
-.qcn{font-size:14.3px;color:var(--muted);margin:6px 0 8px}
-.why{background:rgba(183,121,31,.08);border:1px solid rgba(183,121,31,.28);border-radius:9px;padding:8px 12px;
-  font-size:14px;margin:8px 0 10px}
-.why b{color:var(--amber);font-size:11px;letter-spacing:.08em;margin-right:6px}
-.steps{list-style:none;margin:8px 0;padding:0;counter-reset:s}
-.steps li{position:relative;padding-left:26px;margin:6px 0;font-size:14.5px}
-.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:18px;height:18px;
-  border-radius:50%;background:var(--acc-l);color:var(--acc);font-size:11px;font-weight:800;display:grid;place-items:center}
-.steps .w{display:block;font-size:12.8px;color:var(--muted);margin-top:2px}
-.steps .w:before{content:"↳ 原因：";color:var(--acc);font-weight:700}
-.pbody{display:flex;gap:18px;align-items:flex-start}
-.pbody .steps{flex:1 1 auto;min-width:0}
-.pfig{flex:0 0 220px;max-width:220px}
-.pfig svg{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.ans{margin:10px 0 0;background:var(--acc);color:#fff;border-radius:9px;padding:10px 14px;font-family:var(--serif);font-size:15.5px;line-height:1.8}
-.ans b{font-family:var(--sans);font-size:10px;letter-spacing:.13em;opacity:.85;display:block;margin-bottom:2px}
-.pit{margin-top:10px;font-size:13.3px;color:var(--amber);background:rgba(183,121,31,.07);border:1px dashed rgba(183,121,31,.35);border-radius:8px;padding:7px 11px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 500px at 85% -100px,rgba(13,107,100,.07),transparent 60%);}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;line-height:1.3;letter-spacing:-.01em}
+/* ---------- top nav ---------- */
+.nav{position:sticky;top:0;z-index:40;background:rgba(246,244,239,.86);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.nav .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:9px 20px}
+.brand{font-weight:800;font-size:14px;letter-spacing:.01em;white-space:nowrap}
+.brand i{font-style:normal;color:var(--s8)}
+.nav .links{display:flex;gap:2px;margin-left:14px;overflow-x:auto;scrollbar-width:none}
+.nav .links::-webkit-scrollbar{display:none}
+.nav .links a{font-size:13px;color:var(--ink2);padding:5px 10px;border-radius:8px;white-space:nowrap;font-weight:600}
+.nav .links a:hover{background:#eceae3}
+.nav .sp{flex:1}
+.nav .hub{font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 11px;white-space:nowrap}
+.nav .hub:hover{border-color:var(--s8);color:var(--s8)}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 20px 90px}
+/* ---------- hero ---------- */
+.hero{position:relative;border-radius:24px;overflow:hidden;color:#eef4f2;padding:34px 34px 28px;margin-bottom:26px;
+  background:linear-gradient(135deg,#0a2422 0%,#0d3b37 45%,#123b2e 100%);box-shadow:0 24px 60px -30px rgba(6,40,36,.65)}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.hero .in{position:relative}
+.kick{font-size:11px;letter-spacing:.24em;color:#7ee0d1;font-weight:800}
+.hero h1{font-size:clamp(26px,4.4vw,38px);margin:10px 0 6px;font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:#7ee0d1}
+.hero .sub{color:#b9d2cc;font-size:14.5px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{font-size:12.5px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.16);font-weight:600}
+.chip b{color:#7ee0d1}
+.hero .row{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
+.hstat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 16px;min-width:118px}
+.hstat .v{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.2}
+.hstat .l{font-size:11px;color:#a9c6c0;letter-spacing:.05em}
+.prog{margin-left:auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;
+  padding:10px 16px;min-width:200px;display:flex;flex-direction:column;justify-content:center}
+.prog .pt{font-size:12px;color:#a9c6c0;display:flex;justify-content:space-between;margin-bottom:6px}
+.prog .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5fd3c0,#9be8dc);transition:width .4s}
+/* ---------- section headers ---------- */
+.sec{margin-top:42px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.sec-h .n{font-family:var(--serif);font-size:12px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--ink);
+  padding:2px 9px;border-radius:7px}
+.sec-h h2{font-size:21px;font-weight:800}
+.sec-h .note{margin-left:auto;font-size:12.5px;color:var(--mut)}
+/* ---------- map tiles ---------- */
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;box-shadow:var(--sh);
+  border-top:3px solid var(--c)}
+.tile .k{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--c)}
+.tile h3{font-size:15.5px;margin:5px 0 3px}
+.tile p{margin:0;font-size:12.5px;color:var(--mut);line-height:1.55}
+.tile .qs{margin-top:8px;font-family:var(--serif);font-size:13px;color:var(--c);font-weight:700}
+/* ---------- concept blocks ---------- */
+.cb{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);margin-bottom:16px;overflow:hidden}
+.cb .head{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line2);
+  background:linear-gradient(90deg,var(--cb),transparent 70%)}
+.cb .head .tag{font-family:var(--serif);font-weight:700;font-size:13px;color:#fff;background:var(--c);padding:2px 9px;border-radius:7px}
+.cb .head h3{font-size:17.5px;font-weight:800}
+.cb .head small{margin-left:auto;color:var(--mut);font-size:12.5px}
+.cb .body{display:grid;grid-template-columns:300px 1fr;gap:20px;padding:18px 20px 20px}
+.cb .fig{background:var(--bg);border-radius:14px;border:1px solid var(--line);padding:8px;display:flex;align-items:center;justify-content:center}
+.cb .fig svg{width:100%;height:auto;display:block}
+.cb .notes p{margin:0 0 8px;font-size:14.3px;color:var(--ink2)}
+.cb .notes p:last-child{margin-bottom:0}
+.feq{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.feq span{font-family:var(--serif);font-size:16px;background:var(--cb);border:1px solid color-mix(in srgb,var(--c) 25%,transparent);
+  border-radius:10px;padding:6px 12px;white-space:nowrap}
+.feq span b{font-family:var(--sans);font-size:10.5px;letter-spacing:.06em;color:var(--c);display:block;font-weight:800}
+/* ---------- problems ---------- */
+.p{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);margin-bottom:16px;overflow:hidden;
+  border-left:4px solid var(--pc)}
+.p .ph{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:15px 20px 0}
+.p .no{font-family:var(--serif);font-size:22px;font-weight:800;color:var(--pc)}
+.p .tag{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--pcb);color:var(--pc)}
+.p .star{font-size:12px;font-weight:700;color:var(--hot);margin-left:auto;white-space:nowrap}
+.p .qen{margin:10px 20px 0;background:#fbf9f4;border:1px solid var(--line);border-left:3px solid var(--s7);border-radius:12px;
+  padding:11px 14px;font-family:var(--serif);font-size:14.6px;line-height:1.72;color:#2a2d36}
+.p .qen .lab{font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;color:var(--s7);font-weight:800;display:block;margin-bottom:3px}
+.p .qcn{padding:8px 20px 0;font-size:14px;color:var(--mut)}
+.p .why{margin:10px 20px 0;background:var(--pcb);border-radius:11px;padding:8px 13px;font-size:14px;color:var(--ink2)}
+.p .why b{font-size:11px;letter-spacing:.08em;color:var(--pc);margin-right:6px}
+.p .toggle{display:flex;align-items:center;gap:8px;padding:12px 20px 16px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 13px;font:inherit;font-size:13px;font-weight:700;
+  color:var(--ink);cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--pc);color:var(--pc)}
+.btn.solid{background:var(--pc);border-color:var(--pc);color:#fff}
+.btn.solid:hover{filter:brightness(1.08);color:#fff}
+.btn.ok{background:var(--s8b);border-color:transparent;color:var(--s8)}
+.btn.ok.on{background:var(--s8);color:#fff}
+.btn.ghost{background:transparent}
+.p .solve{display:none;padding:0 20px 18px}
+.p.open .solve{display:block}
+.p .grid{display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding-left:30px;margin:8px 0;font-size:14.6px;color:var(--ink2)}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;
+  background:var(--pcb);color:var(--pc);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.steps li b{color:var(--ink)}
+.steps .w{display:block;font-size:12.8px;color:var(--mut);margin-top:1px}
+.steps .w:before{content:"↳ 為什麼　";color:var(--pc);font-weight:800;font-size:11.5px}
+.pfig{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px}
+.pfig svg{width:100%;height:auto;display:block}
+.ans{margin-top:12px;background:var(--ink);color:#fff;border-radius:12px;padding:11px 15px;font-family:var(--serif);font-size:15.5px;line-height:1.7}
+.ans b{font-family:var(--sans);font-size:10px;letter-spacing:.14em;opacity:.7;display:block;margin-bottom:2px}
+.pit{margin-top:10px;font-size:13.4px;color:#8a4b0a;background:#fdf4e7;border:1px dashed #e3c08a;border-radius:10px;padding:8px 12px}
+/* ---------- plan ---------- */
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:18px 22px}
+.plan ol{margin:0;padding-left:22px}
+.plan li{margin:7px 0;font-size:14.6px;color:var(--ink2)}
+.plan li b{color:var(--ink)}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px}
+footer span{margin-left:auto}
+/* hat: CSS 疊加的向量帽，不依賴 Unicode 組合字元 */
 .hat{display:inline-block;position:relative;font-style:normal;white-space:nowrap}
-.hat:after{content:"\0302";position:absolute;left:0;right:0;top:-0.78em;text-align:center;font-size:.9em;line-height:1;pointer-events:none}
-footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
-@media(max-width:760px){
-  .pbody{display:block}
-  .pfig{max-width:240px;margin:8px auto}
-  .hero h1{font-size:22px}
+.hat:after{content:"\0302";position:absolute;left:0;right:0;top:-0.72em;text-align:center;font-size:.9em;line-height:1;pointer-events:none}
+@media(max-width:820px){
+  .map{grid-template-columns:1fr 1fr}
+  .cb .body{grid-template-columns:1fr}
+  .cb .fig{max-width:340px;margin:0 auto}
+  .p .grid{grid-template-columns:1fr}
+  .pfig{max-width:300px;margin:0 auto}
+  .hero{padding:26px 22px 22px}
+  .prog{margin-left:0}
 }
 </style>
 </head>
 <body>
-<div class="top">
-  <div><b>EM Ch.4 下</b>　4-7 ~ 4-10</div>
-  <div class="sp"></div>
-  <a href="index.html">⌂ 總站</a>
-  <a href="exam5.html">← Ch.4 上（4-1~4-6）</a>
-  <a href="picks.html">押題 9 題</a>
-</div>
+
+<nav class="nav">
+  <div class="in">
+    <div class="brand"><i>EM</i> Ch.4 下 ｜ 4-7~4-10</div>
+    <div class="links">
+      <a href="#map">範圍</a>
+      <a href="#concept">概念圖</a>
+      <a href="#probs">6 題詳解</a>
+      <a href="#plan">怎麼讀</a>
+    </div>
+    <div class="sp"></div>
+    <a class="hub" href="index.html">⌂ 總站</a>
+  </div>
+</nav>
 
 <div class="wrap">
 
-<div class="hero">
-  <div class="kicker">FINAL REVIEW · DIELECTRICS / BOUNDARY / CAPACITANCE / ENERGY</div>
-  <h1>電磁學 Ch.4（下）：4-7 ~ 4-10</h1>
-  <p class="sub">範圍 §4-7 ~ §4-10 ｜ 課本 PROBLEMS 4.48 ~ 4.61（只考打星號題）｜ 12/22（二）10:10–11:00</p>
-  <dl class="meta">
-    <div><dt>考試時間</dt><dd>12/22（二）<br><small>10:10 – 11:00，50 分鐘</small></dd></div>
-    <div><dt>範圍</dt><dd>§4-7 ~ §4-10<br><small>Dielectrics → Energy</small></dd></div>
-    <div><dt>題號</dt><dd>4.48 ~ 4.61<br><small>只考打星號題</small></dd></div>
-    <div><dt>星號題</dt><dd>6 題<br><small>4.48、4.50、4.53、4.55、4.57、4.60</small></dd></div>
-  </dl>
+  <!-- HERO -->
+  <header class="hero">
+    <svg class="bg" viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#7ee0d1" stroke-width="1" opacity=".35">
+        <path d="M-20 220 C 160 60, 300 300, 470 140 S 760 40, 940 200"/>
+        <path d="M-20 260 C 160 100, 300 340, 470 180 S 760 80, 940 240"/>
+        <path d="M-20 180 C 160 20, 300 260, 470 100 S 760 0, 940 160"/>
+      </g>
+      <g fill="#7ee0d1" opacity=".22">
+        <circle cx="760" cy="60" r="46"/><circle cx="760" cy="60" r="70" fill="none" stroke="#7ee0d1" stroke-width="1"/>
+        <circle cx="760" cy="60" r="96" fill="none" stroke="#7ee0d1" stroke-width="1"/>
+      </g>
+    </svg>
+    <div class="in">
+      <div class="kick">EXAM 06 · ELECTROMAGNETICS · CH.4 下</div>
+      <h1>介電質 · 邊界條件 · <span>電容 · 能量</span></h1>
+      <p class="sub">§4-7 ~ §4-10 ｜ 課本 PROBLEMS 4.48 ~ 4.61（只考打星號題）</p>
+      <div class="chips">
+        <span class="chip"><b>12/22（二）</b> 10:10–11:00</span>
+        <span class="chip">考 <b>6</b> 題星號題</span>
+        <span class="chip">4-7 沒星號題 → 名詞翻譯</span>
+        <span class="chip">每題附示意圖 ＋ 逐步原因</span>
+      </div>
+      <div class="row">
+        <div class="hstat"><div class="v" id="cd">—</div><div class="l">距離考試</div></div>
+        <div class="hstat"><div class="v">4.48</div><div class="l">邊界條件</div></div>
+        <div class="hstat"><div class="v">4.53</div><div class="l">同軸最大場</div></div>
+        <div class="prog">
+          <div class="pt"><span>已掌握</span><span id="pgt">0 / 6</span></div>
+          <div class="bar"><i id="pgb"></i></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAP -->
+  <section class="sec" id="map">
+    <div class="sec-h"><span class="n">範圍</span><h2>4 個小節 × 6 題星號題</h2><span class="note">只有 6 題，全部都是候選</span></div>
+    <div class="map">
+      <div class="tile" style="--c:var(--s7)">
+        <div class="k">§4-7</div><h3>Dielectrics 介電質</h3>
+        <p>極化、ε<sub>r</sub>、介電強度。</p>
+        <div class="qs">★ 無星號題</div>
+      </div>
+      <div class="tile" style="--c:var(--s8)">
+        <div class="k">§4-8</div><h3>Boundary Conditions</h3>
+        <p>E 切向連續、D 法向差 ρ<sub>s</sub>。</p>
+        <div class="qs">★ 4.48、4.50</div>
+      </div>
+      <div class="tile" style="--c:var(--s9)">
+        <div class="k">§4-9</div><h3>Capacitance 電容</h3>
+        <p>並聯／串聯介電、同軸電容。</p>
+        <div class="qs">★ 4.57(a)、4.60(b)</div>
+      </div>
+      <div class="tile" style="--c:var(--s10)">
+        <div class="k">§4-10</div><h3>Electrostatic Energy</h3>
+        <p>w<sub>e</sub> = ½εE² 積分、最大場。</p>
+        <div class="qs">★ 4.53(a)、4.55</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT + FORMULA -->
+  <section class="sec" id="concept">
+    <div class="sec-h"><span class="n">概念</span><h2>四張圖看懂這四節</h2><span class="note">公式不用死背，看圖記住「什麼情況用哪條」</span></div>
+
+    <!-- 4-7 -->
+    <div class="cb" style="--c:var(--s7);--cb:var(--s7b)">
+      <div class="head"><span class="tag">4-7</span><h3>Dielectrics 介電質：電場讓分子極化</h3><small>沒有星號題 → 只考翻譯／概念</small></div>
+      <div class="body">
+        <div class="fig">
+          <svg viewBox="0 0 300 190">
+            <rect x="46" y="26" width="14" height="140" fill="#e7c07a" stroke="#b7791f"/>
+            <rect x="240" y="26" width="14" height="140" fill="#e7c07a" stroke="#b7791f"/>
+            <text x="40" y="182" font-size="11" fill="#8a5a10">＋ plate</text>
+            <text x="222" y="182" font-size="11" fill="#8a5a10">− plate</text>
+            <g stroke="#b7791f" stroke-width="1" opacity=".45">
+              <line x1="60" y1="40" x2="240" y2="40"/><line x1="60" y1="70" x2="240" y2="70"/>
+              <line x1="60" y1="100" x2="240" y2="100"/><line x1="60" y1="130" x2="240" y2="130"/>
+              <line x1="60" y1="160" x2="240" y2="160"/>
+            </g>
+            <rect x="96" y="34" width="108" height="132" rx="6" fill="#fff8ea" fill-opacity=".72" stroke="#d9b877"/>
+            <g fill="#b7791f">
+              <g><circle cx="116" cy="56" r="7" fill="#f3d9ae" stroke="#b7791f"/><circle cx="138" cy="56" r="7" fill="#f3d9ae" stroke="#b7791f"/></g>
+              <g><circle cx="148" cy="86" r="7" fill="#f3d9ae" stroke="#b7791f"/><circle cx="170" cy="86" r="7" fill="#f3d9ae" stroke="#b7791f"/></g>
+              <g><circle cx="116" cy="116" r="7" fill="#f3d9ae" stroke="#b7791f"/><circle cx="138" cy="116" r="7" fill="#f3d9ae" stroke="#b7791f"/></g>
+              <g><circle cx="150" cy="146" r="7" fill="#f3d9ae" stroke="#b7791f"/><circle cx="172" cy="146" r="7" fill="#f3d9ae" stroke="#b7791f"/></g>
+            </g>
+            <text x="186" y="24" font-size="11" fill="#b7791f" font-weight="700">χe, εr</text>
+            <text x="84" y="20" font-size="10" fill="#8a5a10">E →</text>
+          </svg>
+        </div>
+        <div class="notes">
+          <p><b>重點：</b>介電質裡電子被束縛，外加電場只會讓正負電荷微微分開 → 產生一堆小電偶極，稱為<b>極化</b>。極化讓材料內部的 D 比真空大 ε<sub>r</sub> 倍。</p>
+          <div class="feq">
+            <span><b>極化</b>D = ε₀E + P = εE</span>
+            <span><b>極化率</b>P = ε₀χ<sub>e</sub>E</span>
+            <span><b>介電常數</b>ε = ε₀ε<sub>r</sub>，ε<sub>r</sub> = 1+χ<sub>e</sub></span>
+            <span><b>介電強度</b>V<sub>br</sub> = E<sub>ds</sub>·d</span>
+          </div>
+          <p style="font-size:13px;color:var(--mut)">E<sub>ds</sub>（介電強度）：空氣 ≈ 3 MV/m、玻璃 25–40 MV/m、雲母 200 MV/m。超過就被「打穿」→ dielectric breakdown。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-8 -->
+    <div class="cb" style="--c:var(--s8);--cb:var(--s8b)">
+      <div class="head"><span class="tag">4-8</span><h3>Boundary Conditions 邊界條件：過介面時誰連續？</h3><small>4.48、4.50</small></div>
+      <div class="body">
+        <div class="fig">
+          <svg viewBox="0 0 300 200">
+            <rect x="14" y="104" width="272" height="80" fill="#e4f2f0" stroke="#9ccbc5"/>
+            <rect x="14" y="18" width="272" height="86" fill="#fff8ea" stroke="#e0c48c"/>
+            <line x1="14" y1="104" x2="286" y2="104" stroke="#0d6b64" stroke-width="2"/>
+            <text x="20" y="176" font-size="11" fill="#0d6b64" font-weight="700">介質 1（ε₁）</text>
+            <text x="20" y="34" font-size="11" fill="#b7791f" font-weight="700">介質 2（ε₂）</text>
+            <line x1="150" y1="104" x2="150" y2="14" stroke="#7a8595" stroke-dasharray="4 4"/>
+            <text x="154" y="16" font-size="10" fill="#7a8595">法線 n</text>
+            <line x1="150" y1="104" x2="214" y2="40" stroke="#b7791f" stroke-width="2"/>
+            <text x="218" y="44" font-size="11" fill="#b7791f" font-weight="700">E₂</text>
+            <line x1="150" y1="104" x2="196" y2="156" stroke="#0d6b64" stroke-width="2"/>
+            <text x="200" y="162" font-size="11" fill="#0d6b64" font-weight="700">E₁</text>
+            <path d="M150 70 A34 34 0 0 1 166 74" fill="none" stroke="#b7791f"/>
+            <text x="168" y="72" font-size="10" fill="#b7791f">θ₂</text>
+            <path d="M150 134 A30 30 0 0 0 165 130" fill="none" stroke="#0d6b64"/>
+            <text x="168" y="136" font-size="10" fill="#0d6b64">θ₁</text>
+            <line x1="150" y1="104" x2="196" y2="104" stroke="#0d6b64" stroke-dasharray="3 3"/>
+            <line x1="150" y1="104" x2="206" y2="104" stroke="#b7791f" stroke-dasharray="3 3"/>
+            <text x="212" y="108" font-size="10" fill="#0d6b64">t（切向）</text>
+            <circle cx="150" cy="104" r="3" fill="#0d6b64"/>
+          </svg>
+        </div>
+        <div class="notes">
+          <p><b>口訣：</b>「<b>切向 E 一樣、法向 D 差一個 ρ<sub>s</sub></b>」。把向量拆成「沿介面（切向）」和「垂直介面（法向）」兩件事，分開處理就好。</p>
+          <div class="feq">
+            <span><b>切向</b>E<sub>1t</sub> = E<sub>2t</sub></span>
+            <span><b>法向</b>D<sub>1n</sub> − D<sub>2n</sub> = ρ<sub>s</sub></span>
+            <span><b>無自由電荷</b>ε₁E<sub>1n</sub> = ε₂E<sub>2n</sub></span>
+            <span><b>折射</b>tanθ₁ / tanθ₂ = ε₁/ε₂</span>
+          </div>
+          <p style="font-size:13px;color:var(--mut)">導體表面：切向 E = 0，法向 D<sub>n</sub> = ρ<sub>s</sub> → E = ρ<sub>s</sub>/ε。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-9 -->
+    <div class="cb" style="--c:var(--s9);--cb:var(--s9b)">
+      <div class="head"><span class="tag">4-9</span><h3>Capacitance 電容：三種形狀 ＋ 兩種接法</h3><small>4.57、4.60</small></div>
+      <div class="body">
+        <div class="fig">
+          <svg viewBox="0 0 300 190">
+            <!-- parallel plate -->
+            <g transform="translate(6,18)">
+              <line x1="10" y1="44" x2="90" y2="44" stroke="#2557c7" stroke-width="3"/>
+              <line x1="10" y1="96" x2="90" y2="96" stroke="#2557c7" stroke-width="3"/>
+              <g stroke="#2557c7" stroke-width="1" opacity=".6">
+                <line x1="26" y1="48" x2="26" y2="92"/><line x1="44" y1="48" x2="44" y2="92"/>
+                <line x1="62" y1="48" x2="62" y2="92"/><line x1="80" y1="48" x2="80" y2="92"/>
+              </g>
+              <text x="30" y="120" font-size="10" fill="#5d6b85">A, d</text>
+              <text x="24" y="138" font-size="10" fill="#2557c7" font-weight="700">C=εA/d</text>
+            </g>
+            <!-- coaxial -->
+            <g transform="translate(112,14)">
+              <circle cx="38" cy="58" r="42" fill="none" stroke="#2557c7" stroke-width="2"/>
+              <circle cx="38" cy="58" r="16" fill="none" stroke="#2557c7" stroke-width="2"/>
+              <g stroke="#2557c7" stroke-width="1" opacity=".55">
+                <line x1="38" y1="58" x2="76" y2="58"/><line x1="38" y1="58" x2="66" y2="30"/>
+                <line x1="38" y1="58" x2="38" y2="96"/><line x1="38" y1="58" x2="10" y2="30"/>
+              </g>
+              <text x="64" y="42" font-size="9" fill="#5d6b85">a</text>
+              <text x="76" y="74" font-size="9" fill="#5d6b85">b</text>
+              <text x="12" y="140" font-size="10" fill="#2557c7" font-weight="700">C=2πεl/ln(b/a)</text>
+            </g>
+            <!-- spherical -->
+            <g transform="translate(218,14)">
+              <circle cx="38" cy="58" r="42" fill="none" stroke="#2557c7" stroke-width="2"/>
+              <circle cx="38" cy="58" r="18" fill="#e9eefc" stroke="#2557c7" stroke-width="2"/>
+              <text x="30" y="62" font-size="9" fill="#2557c7">a</text>
+              <text x="74" y="62" font-size="9" fill="#5d6b85">b</text>
+              <text x="0" y="140" font-size="10" fill="#2557c7" font-weight="700">C=4πεab/(b−a)</text>
+            </g>
+          </svg>
+        </div>
+        <div class="notes">
+          <p><b>多層介電怎麼接：</b>電極在<b>上下</b> → 兩塊介電左右並排＝<b>並聯</b>（同電壓、C 相加）。電極在<b>左右</b> → 兩塊上下疊＝<b>串聯</b>（同電荷、倒數相加）。</p>
+          <div class="feq">
+            <span><b>定義</b>C = Q / V</span>
+            <span><b>並聯</b>C = C₁ + C₂</span>
+            <span><b>串聯</b>1/C = 1/C₁ + 1/C₂</span>
+          </div>
+          <p style="font-size:13px;color:var(--mut)">同軸的 E(r) = V/[r ln(b/a)] → 半徑越小場越大，<b>最大值在內導體表面 r = a</b>。崩潰電壓 V<sub>br</sub> = E<sub>ds</sub>·a·ln(b/a)。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-10 -->
+    <div class="cb" style="--c:var(--s10);--cb:var(--s10b)">
+      <div class="head"><span class="tag">4-10</span><h3>Electrostatic Energy 靜電能：把 ½εE² 加起來</h3><small>4.53、4.55</small></div>
+      <div class="body">
+        <div class="fig">
+          <svg viewBox="0 0 300 190">
+            <g transform="translate(40,26)">
+              <path d="M10 90 L120 90 L170 58 L60 58 Z" fill="#f0eafc" stroke="#7443d1"/>
+              <path d="M10 90 L10 140 L120 140 L120 90" fill="#f0eafc" stroke="#7443d1"/>
+              <path d="M120 90 L170 58 L170 108 L120 140" fill="#e6dbff" stroke="#7443d1"/>
+              <g stroke="#7443d1" stroke-width="1.3" opacity=".8">
+                <line x1="45" y1="84" x2="61" y2="74"/><line x1="70" y1="84" x2="86" y2="74"/>
+                <line x1="95" y1="84" x2="111" y2="74"/>
+              </g>
+              <text x="0" y="164" font-size="10" fill="#7443d1" font-weight="700">一小塊體積 dv 內的能量</text>
+            </g>
+            <rect x="18" y="16" width="120" height="30" rx="8" fill="#fff" stroke="#cdb8f0"/>
+            <text x="30" y="36" font-size="13" fill="#7443d1" font-family="Cambria,serif">we = ½εE²</text>
+          </svg>
+        </div>
+        <div class="notes">
+          <p><b>兩種算法：</b>知道 <b>E</b> 的分佈 → 用 w<sub>e</sub> = ½εE² 對體積積分（4.55 這樣做）。知道電容 → 用 ½CV² 或 Q²/2C（快很多）。</p>
+          <div class="feq">
+            <span><b>能量密度</b>w<sub>e</sub> = ½εE²　(J/m³)</span>
+            <span><b>總能量</b>W = ∫½εE² dv</span>
+            <span><b>用電容</b>W = ½CV² = Q²/2C</span>
+          </div>
+          <p style="font-size:13px;color:var(--mut)">E² 是三個分量的平方和：(E<sub>x</sub>)²+(E<sub>y</sub>)²+(E<sub>z</sub>)²，ε = ε<sub>r</sub>ε₀ 別漏。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMS -->
+  <section class="sec" id="probs">
+    <div class="sec-h"><span class="n">演練</span><h2>6 題星號題（4.48 ~ 4.61）</h2>
+      <span class="note"><button class="btn ghost" id="allbtn" style="padding:4px 10px;font-size:12.5px">全部展開解答</button></span></div>
+
+    <!-- 4.48 -->
+    <article class="p" id="p448" style="--pc:var(--s8);--pcb:var(--s8b)">
+      <div class="ph"><span class="no">4.48</span><span class="tag">§4-8 邊界條件</span><span class="star">★ 整題考</span></div>
+      <div class="qen"><span class="lab">ORIGINAL · EN</span>With reference to Fig. 4-21, find <b>E</b><sub>1</sub> if <b>E</b><sub>2</sub> = <b><span class="hat">x</span></b>3 − <b><span class="hat">y</span></b>2 + <b><span class="hat">z</span></b>2 (V/m), ε<sub>1</sub> = 2ε<sub>0</sub>, ε<sub>2</sub> = 18ε<sub>0</sub>, and the boundary has a surface charge density ρ<sub>s</sub> = 3.54×10<sup>−11</sup> (C/m²). What angle does <b>E</b><sub>2</sub> make with the z axis?</div>
+      <div class="qcn"><b>中文：</b>邊界是 x–y 平面，介質 1（ε₁=2ε₀）在下、介質 2（ε₂=18ε₀）在上。已知 <b>E</b>₂ = 3<span class="hat">x</span> − 2<span class="hat">y</span> + 2<span class="hat">z</span>，介面有面電荷 ρs = 3.54×10⁻¹¹ C/m²。求 <b>E</b>₁ 與 <b>E</b>₂ 和 z 軸的夾角。</div>
+      <div class="why"><b>這題在考什麼</b>把向量拆成「切向 x, y」和「法向 z」：切向直接抄，法向用 D 的邊界條件反推。</div>
+      <div class="toggle"><button class="btn solid" onclick="tog(this)">顯示解答</button><button class="btn ok" onclick="ok(this)">○ 我會了</button></div>
+      <div class="solve">
+        <div class="grid">
+          <ol class="steps">
+            <li><b>切向</b>：E<sub>1x</sub> = E<sub>2x</sub> = 3、E<sub>1y</sub> = E<sub>2y</sub> = −2。<span class="w">邊界是 x–y 平面 → 法向是 z，x、y 是切向；E<sub>1t</sub> = E<sub>2t</sub>。</span></li>
+            <li><b>法向</b>：ε₁E<sub>1z</sub> − ε₂E<sub>2z</sub> = ρ<sub>s</sub> → 2ε₀E<sub>1z</sub> − 18ε₀(2) = 3.54×10<sup>−11</sup>。<span class="w">D<sub>1n</sub> − D<sub>2n</sub> = ρs，而 D = εE。</span></li>
+            <li>解 E<sub>1z</sub>：2ε₀E<sub>1z</sub> = 3.54×10<sup>−11</sup> + 3.187×10<sup>−10</sup> → E<sub>1z</sub> = <b>20 V/m</b>。</li>
+            <li><b>E</b>₁ = 3<span class="hat">x</span> − 2<span class="hat">y</span> + 20<span class="hat">z</span> (V/m)。</li>
+            <li><b>夾角</b>：cosθ = E<sub>2z</sub>/|<b>E</b>₂| = 2/√(3²+2²+2²) = 2/√17 = 0.485 → θ = <b>61°</b>。<span class="w">θ 是與 z 軸（法線）的夾角 → 用「法向分量 ÷ 向量大小」。</span></li>
+          </ol>
+          <div class="pfig">
+            <svg viewBox="0 0 250 200">
+              <rect x="10" y="104" width="230" height="78" fill="#e4f2f0" stroke="#9ccbc5"/>
+              <rect x="10" y="20" width="230" height="84" fill="#fff8ea" stroke="#e0c48c"/>
+              <line x1="10" y1="104" x2="240" y2="104" stroke="#0d6b64" stroke-width="2"/>
+              <text x="18" y="164" font-size="11" fill="#0d6b64" font-weight="700">ε₁ = 2ε₀</text>
+              <text x="18" y="40" font-size="11" fill="#b7791f" font-weight="700">ε₂ = 18ε₀</text>
+              <line x1="118" y1="104" x2="118" y2="22" stroke="#8a94a3" stroke-dasharray="4 4"/>
+              <text x="122" y="30" font-size="10" fill="#6b7584">z（法線）</text>
+              <line x1="118" y1="104" x2="60" y2="104" stroke="#8a94a3" stroke-dasharray="4 4"/>
+              <text x="62" y="118" font-size="10" fill="#6b7584">x（切向）</text>
+              <line x1="118" y1="104" x2="180" y2="46" stroke="#b7791f" stroke-width="2.2"/>
+              <text x="186" y="50" font-size="11" fill="#b7791f" font-weight="700">E₂ (3, −2, 2)</text>
+              <path d="M118 78 A26 26 0 0 1 133 82" fill="none" stroke="#b7791f"/>
+              <text x="136" y="80" font-size="10" fill="#b7791f">θ₂ = 61°</text>
+              <line x1="118" y1="104" x2="90" y2="140" stroke="#0d6b64" stroke-width="2.2"/>
+              <text x="46" y="146" font-size="11" fill="#0d6b64" font-weight="700">E₁</text>
+              <rect x="86" y="70" width="66" height="18" rx="4" fill="#fff" opacity=".85"/>
+              <text x="88" y="83" font-size="9.5" fill="#8a4b0a">ρs 在介面上</text>
+            </svg>
+          </div>
+        </div>
+        <div class="ans"><b>ANSWER</b><b>E</b>₁ = 3<span class="hat">x</span> − 2<span class="hat">y</span> + 20<span class="hat">z</span> (V/m)　；　θ₂ = 61°</div>
+        <div class="pit">⚠ 兩件事最容易錯：① D<sub>1n</sub> − D<sub>2n</sub> = ρ<sub>s</sub> 的順序；② ε₁ = 2ε₀ 很小，所以法向場反推會很大（20 V/m）。</div>
+      </div>
+    </article>
+
+    <!-- 4.50 -->
+    <article class="p" id="p450" style="--pc:var(--s8);--pcb:var(--s8b)">
+      <div class="ph"><span class="no">4.50</span><span class="tag">§4-8 導體表面 Dn = ρs</span><span class="star">★ 整題考</span></div>
+      <div class="qen"><span class="lab">ORIGINAL · EN</span>If <b>E</b> = <b><span class="hat">R</span></b>150 (V/m) at the surface of a 5 cm conducting sphere centered at the origin, what is the total charge Q on the sphere's surface?</div>
+      <div class="qcn"><b>中文：</b>半徑 5 cm 的導電球，球面電場大小 150 V/m、沿徑向向外。求球面上的總電荷 Q。</div>
+      <div class="why"><b>這題在考什麼</b>導體表面只有法向 D，且 D<sub>n</sub> = ρ<sub>s</sub>；Q = ρ<sub>s</sub>·(表面積 4πR²)。</div>
+      <div class="toggle"><button class="btn solid" onclick="tog(this)">顯示解答</button><button class="btn ok" onclick="ok(this)">○ 我會了</button></div>
+      <div class="solve">
+        <div class="grid">
+          <ol class="steps">
+            <li>導體表面：ρ<sub>s</sub> = D<sub>n</sub> = ε₀E = 8.854×10<sup>−12</sup> × 150 = 1.328×10<sup>−9</sup> C/m²。</li>
+            <li>表面積：A = 4πR² = 4π(0.05)² = 0.03142 m²。</li>
+            <li>Q = ρ<sub>s</sub>·A = 1.328×10<sup>−9</sup> × 0.03142 = <b>4.17×10<sup>−11</sup> C</b>。</li>
+          </ol>
+          <div class="pfig">
+            <svg viewBox="0 0 250 200">
+              <circle cx="125" cy="100" r="62" fill="#e4f2f0" stroke="#0d6b64" stroke-width="2"/>
+              <g stroke="#0d6b64" stroke-width="1.6">
+                <line x1="125" y1="38" x2="125" y2="12"/><line x1="125" y1="162" x2="125" y2="188"/>
+                <line x1="63" y1="100" x2="38" y2="100"/><line x1="187" y1="100" x2="212" y2="100"/>
+                <line x1="81" y1="56" x2="63" y2="38"/><line x1="169" y1="56" x2="187" y2="38"/>
+                <line x1="81" y1="144" x2="63" y2="162"/><line x1="169" y1="144" x2="187" y2="162"/>
+              </g>
+              <circle cx="125" cy="100" r="62" fill="none" stroke="#0d6b64" stroke-dasharray="3 3"/>
+              <text x="118" y="104" font-size="10" fill="#0d6b64">Q</text>
+              <text x="132" y="62" font-size="10" fill="#0d6b64" font-weight="700">R=0.05 m</text>
+              <text x="150" y="26" font-size="11" fill="#0d6b64" font-weight="700">|E|=150</text>
+            </svg>
+          </div>
+        </div>
+        <div class="ans"><b>ANSWER</b>Q = 4.17×10<sup>−11</sup> C = 3πε₀/2 (C)</div>
+        <div class="pit">⚠ R 要換成 <b>0.05 m</b>；E 是「球面上的場」不是球心。用 Q = ε₀E·4πR² 一步到位。</div>
+      </div>
+    </article>
+
+    <!-- 4.53 -->
+    <article class="p" id="p453" style="--pc:var(--s10);--pcb:var(--s10b)">
+      <div class="ph"><span class="no">4.53</span><span class="tag">§4-9/4-10 同軸最大場＋崩潰</span><span class="star">★ (a) 有星號 → 整題考</span></div>
+      <div class="qen"><span class="lab">ORIGINAL · EN</span>Dielectric breakdown occurs in a material whenever the magnitude of the field E exceeds the dielectric strength anywhere in that material. In the coaxial capacitor of Example 4-15, (a) At what value of r is |E| maximum? (b) What is the breakdown voltage if a = 1 cm, b = 2 cm, and the dielectric material is mica with ε<sub>r</sub> = 6?</div>
+      <div class="qcn"><b>中文：</b>同軸電容器（內徑 a、外徑 b）內，什麼半徑 r 的電場最大？若 a = 1 cm、b = 2 cm、介電質是雲母（ε<sub>r</sub> = 6，E<sub>ds</sub> = 200 MV/m），求崩潰電壓。</div>
+      <div class="why"><b>這題在考什麼</b>同軸 E ∝ 1/r → 內導體表面最大；崩潰時讓 E(a) = E<sub>ds</sub> 反推電壓。</div>
+      <div class="toggle"><button class="btn solid" onclick="tog(this)">顯示解答</button><button class="btn ok" onclick="ok(this)">○ 我會了</button></div>
+      <div class="solve">
+        <div class="grid">
+          <ol class="steps">
+            <li>同軸電場 E(r) = V/[r ln(b/a)]，∝ 1/r → <b>r 越小越大</b> → 最大在 <b>r = a</b>（內導體表面）。<span class="w">高斯面的電通量 φ 固定，表面積 2πrl 隨 r 變大 → E 被稀釋。</span></li>
+            <li>崩潰條件：E(a) = V<sub>br</sub>/[a ln(b/a)] = E<sub>ds</sub>。<span class="w">雲母 E<sub>ds</sub> = 200 MV/m。</span></li>
+            <li>V<sub>br</sub> = E<sub>ds</sub>·a·ln(b/a) = 200×10<sup>6</sup> × 0.01 × ln2 = <b>1.386×10<sup>6</sup> V</b>。</li>
+          </ol>
+          <div class="pfig">
+            <svg viewBox="0 0 250 200">
+              <circle cx="62" cy="86" r="42" fill="none" stroke="#7443d1" stroke-width="2"/>
+              <circle cx="62" cy="86" r="16" fill="#f0eafc" stroke="#7443d1" stroke-width="2"/>
+              <g stroke="#7443d1" stroke-width="1.2" opacity=".65">
+                <line x1="62" y1="86" x2="104" y2="86"/><line x1="62" y1="86" x2="36" y2="60"/>
+                <line x1="62" y1="86" x2="62" y2="44"/><line x1="62" y1="86" x2="88" y2="60"/>
+              </g>
+              <text x="68" y="78" font-size="9" fill="#5d6b85">a</text>
+              <text x="104" y="96" font-size="9" fill="#5d6b85">b</text>
+              <text x="14" y="146" font-size="10" fill="#7443d1" font-weight="700">a=1cm</text>
+              <text x="84" y="146" font-size="10" fill="#7443d1" font-weight="700">b=2cm</text>
+              <!-- E vs r curve -->
+              <g transform="translate(148,66)">
+                <line x1="0" y1="80" x2="86" y2="80" stroke="#8a94a3" stroke-width="1.2"/>
+                <line x1="0" y1="80" x2="0" y2="6" stroke="#8a94a3" stroke-width="1.2"/>
+                <path d="M8 80 C 18 14, 40 22, 82 44" fill="none" stroke="#7443d1" stroke-width="2.2"/>
+                <circle cx="8" cy="80" r="0" />
+                <circle cx="8" cy="30" r="4" fill="#7443d1"/>
+                <text x="-2" y="96" font-size="9" fill="#5d6b85">a</text>
+                <text x="80" y="96" font-size="9" fill="#5d6b85">b</text>
+                <text x="-4" y="24" font-size="9" fill="#5d6b85">E</text>
+                <text x="24" y="24" font-size="9" fill="#7443d1">E∝1/r</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="ans"><b>ANSWER</b>(a) r = a（內導體表面）　(b) V<sub>br</sub> = 1.39 MV</div>
+        <div class="pit">⚠ 最大場在 r = a 不是 b；a 要代 <b>0.01 m</b>；ε<sub>r</sub>=6 對這題答案沒有影響（E(r) 與 ε 無關）。</div>
+      </div>
+    </article>
+
+    <!-- 4.55 -->
+    <article class="p" id="p455" style="--pc:var(--s10);--pcb:var(--s10b)">
+      <div class="ph"><span class="no">4.55</span><span class="tag">§4-10 能量密度積分</span><span class="star">★ 整題考</span></div>
+      <div class="qen"><span class="lab">ORIGINAL · EN</span>In a dielectric medium with ε<sub>r</sub> = 4, the electric field is given by <b>E</b> = <b><span class="hat">x</span></b>(x²+2z) + <b><span class="hat">y</span></b>x² − <b><span class="hat">z</span></b>(y+z) (V/m). Calculate the electrostatic energy stored in the region −1 m ≤ x ≤ 1 m, 0 ≤ y ≤ 2 m, and 0 ≤ z ≤ 3 m.</div>
+      <div class="qcn"><b>中文：</b>ε<sub>r</sub> = 4 的介電質中，<b>E</b> = <span class="hat">x</span>(x²+2z) + <span class="hat">y</span>x² − <span class="hat">z</span>(y+z)。求長方體（x: −1~1、y: 0~2、z: 0~3）內儲存的靜電能。</div>
+      <div class="why"><b>這題在考什麼</b>w<sub>e</sub> = ½εE²：先算 E²（三分量平方和），再對體積積分。記得 ε = 4ε₀。</div>
+      <div class="toggle"><button class="btn solid" onclick="tog(this)">顯示解答</button><button class="btn ok" onclick="ok(this)">○ 我會了</button></div>
+      <div class="solve">
+        <div class="grid">
+          <ol class="steps">
+            <li>E² = (x²+2z)² + (x²)² + (y+z)² = 2x⁴ + 4x²z + y² + 2yz + 5z²。<span class="w">負號平方後消失；中間項 2·x²·2z = 4x²z 要留。</span></li>
+            <li>積分：∫<sub>−1</sub><sup>1</sup>∫<sub>0</sub><sup>2</sup>∫<sub>0</sub><sup>3</sup> E² dz dy dx。</li>
+            <li>五項各算：2x⁴ → 4.8｜4x²z → 24｜y² → 16｜2yz → 36｜5z² → 180 → 合計 <b>260.8</b>（= 1304/5）。</li>
+            <li>W = ½ε∫E²dv = ½ × 4ε₀ × 260.8 = 2 × 8.854×10<sup>−12</sup> × 260.8 = <b>4.62×10<sup>−9</sup> J</b>。</li>
+          </ol>
+          <div class="pfig">
+            <svg viewBox="0 0 250 200">
+              <g transform="translate(30,44)">
+                <line x1="0" y1="104" x2="0" y2="8" stroke="#8a94a3" stroke-width="1.2"/>
+                <line x1="0" y1="104" x2="80" y2="104" stroke="#8a94a3" stroke-width="1.2"/>
+                <line x1="0" y1="104" x2="-36" y2="78" stroke="#8a94a3" stroke-width="1.2"/>
+                <text x="4" y="12" font-size="10" fill="#5d6b85">z 0→3</text>
+                <text x="82" y="116" font-size="10" fill="#5d6b85">x −1→1</text>
+                <text x="-56" y="80" font-size="10" fill="#5d6b85">y 0→2</text>
+                <path d="M0 104 L50 104 L86 78 L36 78 Z" fill="#f0eafc" stroke="#7443d1"/>
+                <path d="M0 104 L0 62 L50 62 L50 104" fill="#e6dbff" stroke="#7443d1" opacity=".9"/>
+                <path d="M50 104 L50 62 L86 36 L86 78" fill="#ddd0fa" stroke="#7443d1"/>
+                <path d="M0 62 L36 36 L86 36 L50 62" fill="#f7f2ff" stroke="#7443d1"/>
+                <path d="M0 104 L0 62 L36 36 L36 78 Z" fill="none" stroke="#7443d1" stroke-dasharray="3 3"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="ans"><b>ANSWER</b>W<sub>e</sub> = 4.62×10<sup>−9</sup> J（≈ 4.62 nJ）</div>
+        <div class="pit">⚠ ε = 4ε₀ 不是 ε₀；E² 展開中間項不能漏（4x²z、2yz）。</div>
+      </div>
+    </article>
+
+    <!-- 4.57 -->
+    <article class="p" id="p457" style="--pc:var(--s9);--pcb:var(--s9b)">
+      <div class="ph"><span class="no">4.57</span><span class="tag">§4-9 並聯介電電容</span><span class="star">★ (a) 有星號 → 整題考</span></div>
+      <div class="qen"><span class="lab">ORIGINAL · EN</span>Use the result of Problem 4.56 to determine the capacitance for each of the following configurations. (a) Conducting plates are on top and bottom faces of the rectangular structure in Fig. P4.57(a). (b) Conducting plates are on front and back faces of the structure in Fig. P4.57(a). (c) Conducting plates are on top and bottom faces of the cylindrical structure in Fig. P4.57(b).</div>
+      <div class="qcn"><b>中文：</b>圖 P4.57(a) 長方體（寬 4 cm、深 5 cm、高 2 cm），左右兩塊介電：左 1 cm、ε<sub>r</sub>=2；右 3 cm、ε<sub>r</sub>=4。(a) 電極在上下兩面，求電容。</div>
+      <div class="why"><b>這題在考什麼</b>電極在上下 → 兩塊介電左右並排、同電壓 → 並聯；各自 C = εA/d 再相加。</div>
+      <div class="toggle"><button class="btn solid" onclick="tog(this)">顯示解答</button><button class="btn ok" onclick="ok(this)">○ 我會了</button></div>
+      <div class="solve">
+        <div class="grid">
+          <ol class="steps">
+            <li>左右兩塊並聯（同電壓、同 d）。</li>
+            <li>A₁ = 1×5 cm² = 5×10<sup>−4</sup> m²；A₂ = 3×5 cm² = 15×10<sup>−4</sup> m²；d = 0.02 m。</li>
+            <li>C = C₁+C₂ = (ε₀/d)(ε<sub>r1</sub>A₁ + ε<sub>r2</sub>A₂) = (8.854×10<sup>−12</sup>/0.02)(2×5×10<sup>−4</sup> + 4×15×10<sup>−4</sup>) = <b>3.10 pF</b>。</li>
+          </ol>
+          <div class="pfig">
+            <svg viewBox="0 0 250 190">
+              <path d="M30 84 L160 84 L214 58 L84 58 Z" fill="#eef2ff" stroke="#2557c7"/>
+              <path d="M30 84 L30 120 L160 120 L160 84" fill="#eef2ff" stroke="#2557c7"/>
+              <path d="M160 84 L214 58 L214 94 L160 120" fill="#eef2ff" stroke="#2557c7"/>
+              <line x1="72" y1="84" x2="72" y2="120" stroke="#2557c7"/>
+              <line x1="72" y1="84" x2="120" y2="58" stroke="#2557c7"/>
+              <path d="M30 84 L160 84" stroke="#2557c7" stroke-width="4"/>
+              <path d="M30 84 L84 58" stroke="#0d6b64" stroke-width="3" opacity=".8"/>
+              <text x="34" y="140" font-size="10" fill="#2557c7" font-weight="700">εr=2｜1cm</text>
+              <text x="116" y="140" font-size="10" fill="#2557c7" font-weight="700">εr=4｜3cm</text>
+              <text x="158" y="176" font-size="10" fill="#5d6b85">d = 2 cm</text>
+              <text x="86" y="50" font-size="10" fill="#0d6b64">上板（電極）</text>
+              <text x="166" y="144" font-size="10" fill="#5d6b85">深 5 cm</text>
+            </svg>
+          </div>
+        </div>
+        <div class="ans"><b>ANSWER</b>C = 3.10 pF</div>
+        <div class="pit">⚠ 電極在上下＝並聯（同 V，C 相加）；在左右＝串聯（4.59 的問法）。A 是「1×5」與「3×5」不是 4×5。</div>
+      </div>
+    </article>
+
+    <!-- 4.60 -->
+    <article class="p" id="p460" style="--pc:var(--s9);--pcb:var(--s9b)">
+      <div class="ph"><span class="no">4.60</span><span class="tag">§4-9 同軸兩半並聯</span><span class="star">★ (b) 有星號 → 整題考</span></div>
+      <div class="qen"><span class="lab">ORIGINAL · EN</span>A coaxial capacitor consists of two concentric, conducting, cylindrical surfaces: one of radius a and another of radius b. The insulating layer separating the two conducting surfaces is divided equally into two semi-cylindrical sections: one filled with dielectric ε<sub>1</sub> and the other filled with dielectric ε<sub>2</sub>. (a) Develop an expression for C in terms of the length l and the given quantities. (b) Evaluate the value of C for a = 2 mm, b = 6 mm, ε<sub>r1</sub> = 2, ε<sub>r2</sub> = 4, and l = 4 cm.</div>
+      <div class="qcn"><b>中文：</b>同軸電容器的介電層平均分成兩個半圓柱：一半 ε₁、一半 ε₂。(a) 推導 C；(b) 代 a = 2 mm、b = 6 mm、ε<sub>r1</sub> = 2、ε<sub>r2</sub> = 4、l = 4 cm。</div>
+      <div class="why"><b>這題在考什麼</b>兩半共用同一電壓 → 並聯；全圓是 2πεl/ln(b/a)，一半就是 πεl/ln(b/a)，再加起來。</div>
+      <div class="toggle"><button class="btn solid" onclick="tog(this)">顯示解答</button><button class="btn ok" onclick="ok(this)">○ 我會了</button></div>
+      <div class="solve">
+        <div class="grid">
+          <ol class="steps">
+            <li>每一半：C<sub>i</sub> = π ε<sub>i</sub> l / ln(b/a)。<span class="w">全圓 2πεl/ln(b/a) 的一半。</span></li>
+            <li>並聯：C = π(ε₁+ε₂)l / ln(b/a) = π ε₀(ε<sub>r1</sub>+ε<sub>r2</sub>)l / ln(b/a)。</li>
+            <li>ln(b/a) = ln 3 = 1.0986 → C = π × 8.854×10<sup>−12</sup> × 6 × 0.04 / 1.0986 = <b>6.08 pF</b>。</li>
+          </ol>
+          <div class="pfig">
+            <svg viewBox="0 0 250 200">
+              <circle cx="112" cy="96" r="66" fill="none" stroke="#2557c7" stroke-width="2"/>
+              <circle cx="112" cy="96" r="28" fill="#fff" stroke="#2557c7" stroke-width="2"/>
+              <path d="M112 30 A66 66 0 0 1 112 162 Z" fill="#e9eefc" stroke="#2557c7"/>
+              <path d="M112 30 A66 66 0 0 0 112 162 Z" fill="#fff8ea" stroke="#b7791f"/>
+              <line x1="112" y1="30" x2="112" y2="162" stroke="#8a94a3" stroke-dasharray="4 4"/>
+              <text x="150" y="100" font-size="12" fill="#2557c7" font-weight="700">ε₁</text>
+              <text x="66" y="100" font-size="12" fill="#b7791f" font-weight="700">ε₂</text>
+              <text x="108" y="88" font-size="9" fill="#5d6b85">a</text>
+              <text x="178" y="44" font-size="9" fill="#5d6b85">b</text>
+              <text x="86" y="186" font-size="10" fill="#2557c7" font-weight="700">兩半並聯</text>
+            </svg>
+          </div>
+        </div>
+        <div class="ans"><b>ANSWER</b>C = 6.08 pF　（C = πε₀(ε<sub>r1</sub>+ε<sub>r2</sub>)l / ln(b/a)）</div>
+        <div class="pit">⚠ 兩半是<b>並聯</b>不是串聯；a、b 換成 m（0.002、0.006）；l = 0.04 m。</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- PLAN -->
+  <section class="sec" id="plan">
+    <div class="sec-h"><span class="n">讀法</span><h2>只有 6 題，這樣唸最省時間</h2><span class="note">50 分鐘大概出 4–5 題</span></div>
+    <div class="plan">
+      <ol>
+        <li><b>先看 4-8 邊界條件</b>（4.48）：切向 E 一樣、法向 D 差 ρ<sub>s</sub>。公式背熟，這題 6 分鐘。</li>
+        <li><b>4.60 同軸兩半並聯</b>與 <b>4.57 並聯電容</b>：公式最短、最好拿分。</li>
+        <li><b>4.53 同軸最大場</b>：記「E 最大在 r=a」＋ V<sub>br</sub> = E<sub>ds</sub>·a·ln(b/a)。</li>
+        <li><b>4.50 導體球</b>：Q = ε₀E·4πR²，一行題當送分。</li>
+        <li><b>4.55 能量積分</b>最花時間；時間不夠就只寫 W = ½ε∫E²dv 與 E² 展開拿部分分。</li>
+        <li><b>§4-7 名詞</b>：dielectric、polarization、dielectric constant、dielectric strength、breakdown → 翻譯題。</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>資料來源：Fundamentals of Applied Electromagnetics 8e, Ch.4（§4-7~4-10, PROBLEMS 4.48~4.61）<span><a href="index.html">⌂ 回總站</a>　·　<a href="exam5.html">4-1~4-6 複習</a></span></footer>
 </div>
 
-<section id="map">
-<div class="sh"><span class="num">範圍</span><h2>這 6 題在考什麼</h2><span class="cnt">只有 6 題，全部都是候選</span></div>
-<div class="card">
-<table>
-<tr><th>小節</th><th>主題</th><th>星號題</th><th>核心技能</th></tr>
-<tr><td>§4-7</td><td>Dielectrics 介電質</td><td><b>無</b></td><td>只會出翻譯／概念（D=ε₀E+P、εr、極化、崩潰）</td></tr>
-<tr><td>§4-8</td><td>Electric Boundary Conditions</td><td>4.48、4.50</td><td>E 切向連續、D 法向差 ρs</td></tr>
-<tr><td>§4-9</td><td>Capacitance 電容</td><td>4.57(a)、4.60(b)</td><td>並聯／串聯介電、同軸電容</td></tr>
-<tr><td>§4-10</td><td>Electrostatic Potential Energy</td><td>4.53(a)、4.55</td><td>we = ½εE² 積分、同軸最大場</td></tr>
-</table>
-<p style="font-size:13.5px;color:var(--muted);margin-bottom:0">★ §4-7 沒有星號題 → 它只會出現在翻譯或名詞解釋，把 <b>dielectric / polarization / dielectric constant / dielectric strength / breakdown</b> 背熟就夠。</p>
-</div>
-</section>
-
-<section id="formula">
-<div class="sh"><span class="num">公式</span><h2>4-7 ~ 4-10 這幾條就夠</h2><span class="cnt">先背這張</span></div>
-<div class="fgrid">
-  <div class="f key"><div class="lab">4-7 極化</div><div class="eq"><b>P</b> = ε₀χ<sub>e</sub><b>E</b>　｜　<b>D</b> = ε₀<b>E</b> + <b>P</b> = ε<b>E</b></div></div>
-  <div class="f key"><div class="lab">4-7 介電常數</div><div class="eq">ε = ε₀(1+χ<sub>e</sub>) = ε₀ε<sub>r</sub>　→　χ<sub>e</sub> = ε<sub>r</sub> − 1</div></div>
-  <div class="f"><div class="lab">4-7 介電強度 / 崩潰</div><div class="eq">E<sub>ds</sub>（材料能承受的最大場）<br>平行板：V<sub>br</sub> = E<sub>ds</sub>·d</div></div>
-  <div class="f key"><div class="lab">4-8 邊界條件 ①</div><div class="eq">E<sub>1t</sub> = E<sub>2t</sub>（切向 E 連續）</div></div>
-  <div class="f key"><div class="lab">4-8 邊界條件 ②</div><div class="eq">D<sub>1n</sub> − D<sub>2n</sub> = ρ<sub>s</sub>　→　ε<sub>1</sub>E<sub>1n</sub> − ε<sub>2</sub>E<sub>2n</sub> = ρ<sub>s</sub></div></div>
-  <div class="f"><div class="lab">4-8 無自由電荷時</div><div class="eq">D<sub>1n</sub> = D<sub>2n</sub>；tanθ<sub>1</sub>/tanθ<sub>2</sub> = ε<sub>1</sub>/ε<sub>2</sub></div></div>
-  <div class="f key"><div class="lab">4-9 電容定義</div><div class="eq">C = Q / V</div></div>
-  <div class="f key"><div class="lab">4-9 平行板</div><div class="eq">C = εA / d</div></div>
-  <div class="f key"><div class="lab">4-9 同軸</div><div class="eq">C = 2πεl / ln(b/a)</div></div>
-  <div class="f"><div class="lab">4-9 圓球</div><div class="eq">C = 4πεab / (b−a)</div></div>
-  <div class="f"><div class="lab">4-9 並聯 / 串聯</div><div class="eq">並聯：C = C₁+C₂（同電壓）<br>串聯：1/C = 1/C₁+1/C₂（同電荷）</div></div>
-  <div class="f key"><div class="lab">4-10 能量密度</div><div class="eq">w<sub>e</sub> = ½εE²　(J/m³)</div></div>
-  <div class="f key"><div class="lab">4-10 總能量</div><div class="eq">W = ∫½εE² dυ = ½CV² = Q²/2C</div></div>
-  <div class="f"><div class="lab">同軸電容器最大場</div><div class="eq">E(r) = V/[r ln(b/a)] → max 在 r = a（內導體表面）</div></div>
-</div>
-</section>
-
-<section id="probs">
-<div class="sh"><span class="num">演練</span><h2>6 題星號題（4.48 ~ 4.61）</h2><span class="cnt">先看英文原題，再往下看解法</span></div>
-
-<!-- 4.48 -->
-<div class="p" id="p448">
-  <div class="ph"><span class="no">4.48</span><span class="sec">§4-8</span><span class="tag">邊界條件</span><span class="star">★ 整題考</span></div>
-  <div class="qen"><span class="lab">ORIGINAL · EN</span>With reference to Fig. 4-21, find <b>E</b><sub>1</sub> if <b>E</b><sub>2</sub> = <b>x̂</b>3 − <b>ŷ</b>2 + <b>ẑ</b>2 (V/m), ε<sub>1</sub> = 2ε<sub>0</sub>, ε<sub>2</sub> = 18ε<sub>0</sub>, and the boundary has a surface charge density ρ<sub>s</sub> = 3.54×10<sup>−11</sup> (C/m²). What angle does <b>E</b><sub>2</sub> make with the z axis?</div>
-  <div class="qcn"><b>中文：</b>邊界是 x–y 平面，介質 1（ε₁=2ε₀）在下方、介質 2（ε₂=18ε₀）在上方。已知 <b>E</b>₂ = 3x̂ − 2ŷ + 2ẑ，介面有面電荷 ρs = 3.54×10⁻¹¹ C/m²。求 <b>E</b>₁ 與 <b>E</b>₂ 和 z 軸的夾角。</div>
-  <div class="why"><b>這題在考什麼</b>介面兩側的切向 E 一樣、法向 D 差一個 ρs。先拆成 x/y（切向）和 z（法向），切向直接抄，法向用 D 的邊界條件反推。</div>
-  <div class="pbody">
-  <ol class="steps">
-    <li><b>切向分量</b>：E<sub>1x</sub> = E<sub>2x</sub> = 3、E<sub>1y</sub> = E<sub>2y</sub> = −2 (V/m)。<span class="w">邊界是 x–y 平面，法向是 z，所以 x、y 是切向；E1t = E2t。</span></li>
-    <li><b>法向分量</b>：ε<sub>1</sub>E<sub>1z</sub> − ε<sub>2</sub>E<sub>2z</sub> = ρ<sub>s</sub> → 2ε₀E<sub>1z</sub> − 18ε₀(2) = 3.54×10<sup>−11</sup>。<span class="w">D<sub>1n</sub> − D<sub>2n</sub> = ρs，且 D = εE。</span></li>
-    <li>解 E<sub>1z</sub>：2ε₀E<sub>1z</sub> = 3.54×10<sup>−11</sup> + 3.187×10<sup>−10</sup> = 3.54×10<sup>−10</sup> → E<sub>1z</sub> ≈ <b>20</b> V/m。</li>
-    <li><b>E</b>₁ = 3<b>x̂</b> − 2<b>ŷ</b> + 20<b>ẑ</b> (V/m)。</li>
-    <li><b>夾角</b>：cosθ = E<sub>2z</sub>/|<b>E</b>₂| = 2/√(3²+2²+2²) = 2/√17 = 0.485 → θ = <b>61°</b>。<span class="w">θ 是與 z 軸（法線）的夾角，用 cosθ = 法向分量/總大小。</span></li>
-  </ol>
-  <div class="pfig"><svg viewBox="0 0 220 170" width="220">
-    <rect x="10" y="86" width="200" height="66" fill="#e6f2f0" stroke="#b7d6d2"/>
-    <rect x="10" y="18" width="200" height="68" fill="#fff8ec" stroke="#e8d6b8"/>
-    <line x1="10" y1="86" x2="210" y2="86" stroke="#0d6b64" stroke-width="1.6"/>
-    <text x="16" y="130" font-size="11" fill="#0d6b64" font-weight="700">ε₁ = 2ε₀</text>
-    <text x="16" y="36" font-size="11" fill="#b7791f" font-weight="700">ε₂ = 18ε₀</text>
-    <line x1="110" y1="140" x2="110" y2="15" stroke="#888" stroke-dasharray="3 3"/>
-    <text x="114" y="20" font-size="10" fill="#666">z</text>
-    <line x1="110" y1="86" x2="160" y2="38" stroke="#b7791f" stroke-width="1.8"/>
-    <text x="164" y="40" font-size="10" fill="#b7791f" font-weight="700">E₂</text>
-    <path d="M110 60 A26 26 0 0 1 124 58" fill="none" stroke="#b7791f"/>
-    <text x="118" y="55" font-size="9" fill="#b7791f">θ₂</text>
-    <line x1="110" y1="86" x2="70" y2="130" stroke="#0d6b64" stroke-width="1.8"/>
-    <text x="50" y="138" font-size="10" fill="#0d6b64" font-weight="700">E₁</text>
-    <text x="16" y="160" font-size="9.5" fill="#666">x–y plane（邊界），σs 在介面上</text>
-  </svg></div>
-  </div>
-  <div class="ans"><b>ANSWER</b><b>E</b>₁ = 3<b>x̂</b> − 2<b>ŷ</b> + 20<b>ẑ</b> (V/m)　；　θ₂ = 61°（E₂ 與 z 軸）</div>
-  <div class="pit">⚠ 方向別搞反：D<sub>1n</sub> − D<sub>2n</sub> = ρ<sub>s</sub> 的 1、2 順序要跟「法向從介質 2 指向外」一致；ε₁ = 2ε₀ 很小，所以 E₁z 會很大（20 V/m）。</div>
-</div>
-
-<!-- 4.50 -->
-<div class="p" id="p450">
-  <div class="ph"><span class="no">4.50</span><span class="sec">§4-8</span><span class="tag">導體表面 Dn = ρs</span><span class="star">★ 整題考</span></div>
-  <div class="qen"><span class="lab">ORIGINAL · EN</span>If <b>E</b> = <b>R̂</b>150 (V/m) at the surface of a 5 cm conducting sphere centered at the origin, what is the total charge Q on the sphere's surface?</div>
-  <div class="qcn"><b>中文：</b>半徑 5 cm 的導電球，球面電場大小 150 V/m、方向沿徑向向外。求球面上的總電荷 Q。</div>
-  <div class="why"><b>這題在考什麼</b>導體表面只有法向 D，且 D<sub>n</sub> = ρ<sub>s</sub>；半徑已知 → 表面積 4πR²，Q = ρ<sub>s</sub>·A。</div>
-  <ol class="steps">
-    <li>導體表面法向 E：D<sub>n</sub> = ε₀E → ρ<sub>s</sub> = ε₀E = 8.854×10<sup>−12</sup> × 150 = 1.328×10<sup>−9</sup> C/m²。</li>
-    <li>表面積：A = 4πR² = 4π(0.05)² = 0.03142 m²。</li>
-    <li>Q = ρ<sub>s</sub>·A = 1.328×10<sup>−9</sup> × 0.03142 = <b>4.17×10<sup>−11</sup> C</b>。</li>
-  </ol>
-  <div class="ans"><b>ANSWER</b>Q = 4.17×10<sup>−11</sup> C = 3πε₀/2 (C)</div>
-  <div class="pit">⚠ E 是「表面上的場」，不是球心的場；R 要用 <b>0.05 m</b>（半徑）而不是 5 cm 直接代。</div>
-</div>
-
-<!-- 4.53 -->
-<div class="p" id="p453">
-  <div class="ph"><span class="no">4.53</span><span class="sec">§4-9/4-10</span><span class="tag">同軸最大場＋崩潰</span><span class="star">★ (a) 打星號（依你規則整題考）</span></div>
-  <div class="qen"><span class="lab">ORIGINAL · EN</span>Dielectric breakdown occurs in a material whenever the magnitude of the field E exceeds the dielectric strength anywhere in that material. In the coaxial capacitor of Example 4-15, (a) At what value of r is |E| maximum? (b) What is the breakdown voltage if a = 1 cm, b = 2 cm, and the dielectric material is mica with ε<sub>r</sub> = 6?</div>
-  <div class="qcn"><b>中文：</b>同軸電容器（內徑 a、外徑 b）內，什麼半徑 r 的電場最大？若 a = 1 cm、b = 2 cm、介電質是雲母（ε<sub>r</sub> = 6，E<sub>ds</sub> = 200 MV/m），求崩潰電壓。</div>
-  <div class="why"><b>這題在考什麼</b>同軸的 E 是 ∝ 1/r（因為高斯面 2πrl），所以內導體表面 r = a 最大；崩潰時讓 E(a) = E<sub>ds</sub>，反推電壓。</div>
-  <ol class="steps">
-    <li>同軸電容器電場：E(r) = V / [r ln(b/a)]，∝ 1/r → <b>r 最小處最大</b> → <b>r = a</b>（內導體表面）。<span class="w">E ∝ 1/r 因為電通量集中在內半徑附近；與 ε 無關。</span></li>
-    <li>崩潰條件：E(a) = V<sub>br</sub>/[a ln(b/a)] = E<sub>ds</sub>。<span class="w">E<sub>ds</sub> 查表：雲母 200 MV/m。</span></li>
-    <li>V<sub>br</sub> = E<sub>ds</sub>·a·ln(b/a) = 200×10<sup>6</sup> × 0.01 × ln 2 = 1.386×10<sup>6</sup> V。</li>
-  </ol>
-  <div class="ans"><b>ANSWER</b>(a) r = a（內導體表面）　(b) V<sub>br</sub> = 1.39 MV</div>
-  <div class="pit">⚠ 最大場在 <b>r = a</b>，不是 r = b。ln(b/a) = ln 2 = 0.693，a 要用 <b>0.01 m</b>。題目給 ε<sub>r</sub> = 6 對本題答案沒影響（E(r) 與 ε 無關）。</div>
-</div>
-
-<!-- 4.55 -->
-<div class="p" id="p455">
-  <div class="ph"><span class="no">4.55</span><span class="sec">§4-10</span><span class="tag">能量密度積分</span><span class="star">★ 整題考</span></div>
-  <div class="qen"><span class="lab">ORIGINAL · EN</span>In a dielectric medium with ε<sub>r</sub> = 4, the electric field is given by <b>E</b> = <b>x̂</b>(x²+2z) + <b>ŷ</b>x² − <b>ẑ</b>(y+z) (V/m). Calculate the electrostatic energy stored in the region −1 m ≤ x ≤ 1 m, 0 ≤ y ≤ 2 m, and 0 ≤ z ≤ 3 m.</div>
-  <div class="qcn"><b>中文：</b>ε<sub>r</sub> = 4 的介電質中，<b>E</b> = x̂(x²+2z) + ŷx² − ẑ(y+z)。求長方體區域（x: −1~1、y: 0~2、z: 0~3）內儲存的靜電能。</div>
-  <div class="why"><b>這題在考什麼</b>能量密度 w<sub>e</sub> = ½εE²，先算 E²（三個分量平方和），再對整個體積積分。ε = 4ε₀ 要記得乘。</div>
-  <ol class="steps">
-    <li>E² = (x²+2z)² + (x²)² + (y+z)² = 2x⁴ + 4x²z + y² + 2yz + 5z²。<span class="w">負號在 ẑ 分量平方後消失。</span></li>
-    <li>積分：∫<sub>−1</sub><sup>1</sup>∫<sub>0</sub><sup>2</sup>∫<sub>0</sub><sup>3</sup> E² dz dy dx。</li>
-    <li>各項結果（x 寬 2、y 長 2、z 長 3）：<br>2x⁴ → 4.8　｜　4x²z → 24　｜　y² → 16　｜　2yz → 36　｜　5z² → 180<br>合計 = <b>260.8</b>（= 1304/5）。</li>
-    <li>W = ½ε∫E²dv = ½ × 4ε₀ × 260.8 = 2 × 8.854×10<sup>−12</sup> × 260.8 = <b>4.62×10<sup>−9</sup> J</b>。</li>
-  </ol>
-  <div class="ans"><b>ANSWER</b>W<sub>e</sub> = 4.62×10<sup>−9</sup> J（≈ 4.62 nJ）</div>
-  <div class="pit">⚠ ε = ε<sub>r</sub>ε₀ = 4ε₀，不是 ε₀；E² 是三個分量的平方和，中間的乘積項在平方後要保留（如 2·x²·2z = 4x²z）。</div>
-</div>
-
-<!-- 4.57 -->
-<div class="p" id="p457">
-  <div class="ph"><span class="no">4.57</span><span class="sec">§4-9</span><span class="tag">並聯介電電容</span><span class="star">★ (a) 打星號（依你規則整題考）</span></div>
-  <div class="qen"><span class="lab">ORIGINAL · EN</span>Use the result of Problem 4.56 to determine the capacitance for each of the following configurations. (a) Conducting plates are on top and bottom faces of the rectangular structure in Fig. P4.57(a). (b) Conducting plates are on front and back faces of the structure in Fig. P4.57(a). (c) Conducting plates are on top and bottom faces of the cylindrical structure in Fig. P4.57(b).</div>
-  <div class="qcn"><b>中文：</b>圖 P4.57(a) 是長方體（總寬 4 cm、深 5 cm、高 2 cm），左右兩塊介電：左 1 cm、ε<sub>r</sub>=2；右 3 cm、ε<sub>r</sub>=4。(a) 電極在上下兩面，求電容。</div>
-  <div class="why"><b>這題在考什麼</b>電極在上下 → 兩塊介電「並排」、同電壓 → 並聯。每塊各自 C = εA/d，再相加。</div>
-  <ol class="steps">
-    <li>左右兩塊並聯，電壓相同（上下板）。</li>
-    <li>每塊的 A：A₁ = 1 cm × 5 cm = 5×10<sup>−4</sup> m²；A₂ = 3 cm × 5 cm = 15×10<sup>−4</sup> m²；d = 2 cm = 0.02 m。</li>
-    <li>C = C₁ + C₂ = (ε₀/d)(ε<sub>r1</sub>A₁ + ε<sub>r2</sub>A₂)<br>= (8.854×10<sup>−12</sup>/0.02) × (2×5×10<sup>−4</sup> + 4×15×10<sup>−4</sup>)<br>= 4.427×10<sup>−10</sup> × 7.0×10<sup>−3</sup> = <b>3.10×10<sup>−12</sup> F</b>。</li>
-  </ol>
-  <div class="ans"><b>ANSWER</b>C = 3.10 pF</div>
-  <div class="pit">⚠ 電極在上下 = 並聯（兩塊同電壓）；若電極在左右＝串聯（4.59 的問法）。別把 A 算成整塊 4×5。</div>
-  <div class="pfig"><svg viewBox="0 0 220 150" width="220">
-    <path d="M28 78 L150 78 L196 54 L74 54 Z" fill="#e6f2f0" stroke="#0d6b64"/>
-    <path d="M28 78 L28 108 L150 108 L150 78" fill="#e6f2f0" stroke="#0d6b64"/>
-    <path d="M150 78 L196 54 L196 84 L150 108" fill="#e6f2f0" stroke="#0d6b64"/>
-    <line x1="66" y1="78" x2="66" y2="108" stroke="#0d6b64"/>
-    <line x1="66" y1="78" x2="110" y2="54" stroke="#0d6b64"/>
-    <path d="M28 78 L66 78" stroke="#b7791f" stroke-width="2"/>
-    <text x="36" y="124" font-size="9.5" fill="#0d6b64">εr=2, 1cm</text>
-    <text x="112" y="124" font-size="9.5" fill="#0d6b64">εr=4, 3cm</text>
-    <text x="160" y="142" font-size="9" fill="#666">d = 2 cm</text>
-    <text x="96" y="46" font-size="9" fill="#666">5 cm</text>
-  </svg></div>
-</div>
-
-<!-- 4.60 -->
-<div class="p" id="p460">
-  <div class="ph"><span class="no">4.60</span><span class="sec">§4-9</span><span class="tag">同軸兩半並聯</span><span class="star">★ (b) 打星號（依你規則整題考）</span></div>
-  <div class="qen"><span class="lab">ORIGINAL · EN</span>A coaxial capacitor consists of two concentric, conducting, cylindrical surfaces: one of radius a and another of radius b. The insulating layer separating the two conducting surfaces is divided equally into two semi-cylindrical sections: one filled with dielectric ε₁ and the other filled with dielectric ε₂. (a) Develop an expression for C in terms of the length l and the given quantities. (b) Evaluate the value of C for a = 2 mm, b = 6 mm, ε<sub>r1</sub> = 2, ε<sub>r2</sub> = 4, and l = 4 cm.</div>
-  <div class="qcn"><b>中文：</b>同軸電容器的介電層被平均分成兩個半圓柱：一半 ε₁、一半 ε₂。(a) 推導 C 的表示式；(b) 代入 a = 2 mm、b = 6 mm、ε<sub>r1</sub> = 2、ε<sub>r2</sub> = 4、l = 4 cm。</div>
-  <div class="why"><b>這題在考什麼</b>兩半共用同一電壓 → 並聯。全圓的公式是 2πεl/ln(b/a)，一半就是 πεl/ln(b/a)；兩半相加。</div>
-  <ol class="steps">
-    <li>每一半：C<sub>i</sub> = (π ε<sub>i</sub> l)/ln(b/a)。<span class="w">全圓是 2πεl/ln(b/a)，半圓就是一半。</span></li>
-    <li>並聯：C = C₁ + C₂ = π(ε₁ + ε₂)l / ln(b/a) = π ε₀(ε<sub>r1</sub>+ε<sub>r2</sub>)l / ln(b/a)。</li>
-    <li>代入：ln(b/a) = ln(6/2) = ln 3 = 1.0986；<br>C = π × 8.854×10<sup>−12</sup> × 6 × 0.04 / 1.0986 = <b>6.08×10<sup>−12</sup> F</b>。</li>
-  </ol>
-  <div class="ans"><b>ANSWER</b>C = 6.08 pF　（= π ε₀ (ε<sub>r1</sub>+ε<sub>r2</sub>) l / ln(b/a)）</div>
-  <div class="pit">⚠ 兩半是<b>並聯</b>（相同電壓），不是串聯；不要各算一半再串接。a = 2 mm、b = 6 mm 換成 0.002 m、0.006 m。</div>
-  <div class="pfig"><svg viewBox="0 0 220 170" width="220">
-    <circle cx="110" cy="86" r="62" fill="none" stroke="#0d6b64" stroke-width="1.4"/>
-    <circle cx="110" cy="86" r="26" fill="#fff" stroke="#0d6b64" stroke-width="1.4"/>
-    <path d="M110 24 A62 62 0 0 1 110 148 Z" fill="#e6f2f0" stroke="#0d6b64"/>
-    <path d="M110 24 A62 62 0 0 0 110 148 Z" fill="#fff8ec" stroke="#b7791f"/>
-    <text x="140" y="90" font-size="10" fill="#0d6b64" font-weight="700">ε₁</text>
-    <text x="70" y="90" font-size="10" fill="#b7791f" font-weight="700">ε₂</text>
-    <text x="104" y="90" font-size="9" fill="#666">a</text>
-    <text x="166" y="40" font-size="9" fill="#666">b</text>
-  </svg></div>
-</div>
-</section>
-
-<section id="plan">
-<div class="sh"><span class="num">讀法</span><h2>這次只有 6 題，怎麼唸</h2><span class="cnt">50 分鐘大概出 4–5 題</span></div>
-<div class="card">
-<p><b>優先序：</b></p>
-<ol style="margin:6px 0 0;padding-left:22px;font-size:14.5px;line-height:1.9">
-<li><b>先把 §4-8 邊界條件弄懂</b>（4.48）——切向 E 一樣、法向 D 差 ρs，公式背熟，這題 6 分鐘。</li>
-<li><b>再練 4.60 同軸兩半並聯</b>（公式最短、最好拿分）與 <b>4.57 並聯電容</b>。</li>
-<li><b>4.53 同軸最大場</b>：記「E 最大在 r = a」＋V<sub>br</sub> = E<sub>ds</sub>·a·ln(b/a)。</li>
-<li><b>4.50 導體球</b>：Q = ε₀E·4πR²，一行題，當作送分。</li>
-<li><b>4.55 能量積分</b>：最花時間，真沒時間就只寫出 W = ½ε∫E²dv 與 E² 展開，拿部分分。</li>
-<li><b>§4-7 名詞</b>（dielectric、polarization、dielectric constant、dielectric strength、breakdown）給翻譯題。</li>
-</ol>
-<p style="margin:10px 0 0;font-size:13.5px;color:var(--muted)">⚠ 這是 12/22 新範圍的整理；上一份「4-1~4-6 押題 9 題」在 <a href="picks.html">picks.html</a>，4-1~4-6 的內容在 <a href="exam5.html">index.html</a>。</p>
-</div>
-</section>
-
-<footer>資料來源：Fundamentals of Applied Electromagnetics 8e, Ch.4（§4-7~4-10, PROBLEMS 4.48~4.61）；星號題答案對照附錄 E。</footer>
-</div>
+<script>
+function tog(btn){
+  var p = btn.closest('.p');
+  p.classList.toggle('open');
+  btn.textContent = p.classList.contains('open') ? '收起解答' : '顯示解答';
+}
+var KEY='em4b_mastered';
+function getM(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
+function setM(a){ try{ localStorage.setItem(KEY, JSON.stringify(a)); }catch(e){} }
+function paint(){
+  var m=getM(), n=document.querySelectorAll('.p').length;
+  document.querySelectorAll('.p').forEach(function(p){
+    var b=p.querySelector('.btn.ok'), on=m.indexOf(p.id)>=0;
+    if(b){ b.classList.toggle('on', on); b.textContent = on ? '✓ 我會了' : '○ 我會了'; }
+  });
+  var t=document.getElementById('pgt'), bar=document.getElementById('pgb');
+  if(t) t.textContent = m.filter(function(x){return document.querySelector('#'+x);}).length + ' / ' + n;
+  if(bar) bar.style.width = (100*m.filter(function(x){return document.querySelector('#'+x);}).length/n) + '%';
+}
+function ok(btn){
+  var p=btn.closest('.p'), m=getM(), i=m.indexOf(p.id);
+  if(i<0) m.push(p.id); else m.splice(i,1);
+  setM(m); paint();
+}
+document.getElementById('allbtn').addEventListener('click', function(){
+  var open = !document.querySelector('.p.open');
+  document.querySelectorAll('.p').forEach(function(p){
+    p.classList.toggle('open', open);
+    var b=p.querySelector('.toggle .btn.solid');
+    if(b) b.textContent = open ? '收起解答' : '顯示解答';
+  });
+  this.textContent = open ? '全部收起解答' : '全部展開解答';
+});
+paint();
+(function(){
+  var target = new Date(2026,11,22,10,10,0), el=document.getElementById('cd');
+  function tick(){
+    var d=target-new Date();
+    if(d<=0){ el.textContent='已開考'; return; }
+    el.textContent = Math.floor(d/86400000)+' 天 '+Math.floor(d%86400000/3600000)+' 時';
+  }
+  tick(); setInterval(tick, 60000);
+})();
+</script>
 </body>
 </html>

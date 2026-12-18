@@ -585,37 +585,40 @@ footer span{margin-left:auto}
 
     <!-- 4.57 -->
     <article class="p" id="p457" style="--pc:var(--s9);--pcb:var(--s9b)">
-      <div class="ph"><span class="no">4.57</span><span class="tag">§4-9 並聯介電電容</span><span class="star">★ (a) 有星號 → 整題考</span></div>
+      <div class="ph"><span class="no">4.57</span><span class="tag">§4-9 並聯介電電容 (a)(b)(c)</span><span class="star">★ (a) 有星號 → 整題 (a)(b)(c) 都考</span></div>
       <div class="qen"><span class="lab">ORIGINAL · EN</span>Use the result of Problem 4.56 to determine the capacitance for each of the following configurations. (a) Conducting plates are on top and bottom faces of the rectangular structure in Fig. P4.57(a). (b) Conducting plates are on front and back faces of the structure in Fig. P4.57(a). (c) Conducting plates are on top and bottom faces of the cylindrical structure in Fig. P4.57(b).</div>
-      <div class="qcn"><b>中文：</b>圖 P4.57(a) 長方體（寬 4 cm、深 5 cm、高 2 cm），左右兩塊介電：左 1 cm、ε<sub>r</sub>=2；右 3 cm、ε<sub>r</sub>=4。(a) 電極在上下兩面，求電容。</div>
-      <div class="why"><b>這題在考什麼</b>電極在上下 → 兩塊介電左右並排、同電壓 → 並聯；各自 C = εA/d 再相加。</div>
+      <div class="qcn"><b>中文：</b>圖 P4.57(a) 長方體：寬 4 cm（左 1 cm、ε<sub>r</sub>=2；右 3 cm、ε<sub>r</sub>=4）、深 5 cm、高 2 cm。圖 P4.57(b) 圓柱：三層同心圓柱殼 r₁=2 mm、r₂=4 mm、r₃=8 mm，高 2 cm；ε₁=8ε₀（最外）、ε₂=4ε₀（中間）、ε₃=2ε₀（最內）。<br>(a) 長方體電極在上下。(b) 長方體電極在前面與後面。(c) 圓柱電極在上下。三題都求電容。</div>
+      <div class="why"><b>這題在考什麼</b>先看「電力線走哪個方向」決定 d，再看「幾塊介電共用同一組電極」→ 並聯，C = Σ ε<sub>i</sub>A<sub>i</sub>/d。三小題都是並聯，差別只在 A 和 d 不一樣。</div>
       <div class="toggle"><button class="btn solid" onclick="tog(this)">顯示解答</button><button class="btn ok" onclick="ok(this)">○ 我會了</button></div>
       <div class="solve">
         <div class="grid">
           <ol class="steps">
-            <li>左右兩塊並聯（同電壓、同 d）。</li>
-            <li>A₁ = 1×5 cm² = 5×10<sup>−4</sup> m²；A₂ = 3×5 cm² = 15×10<sup>−4</sup> m²；d = 0.02 m。</li>
-            <li>C = C₁+C₂ = (ε₀/d)(ε<sub>r1</sub>A₁ + ε<sub>r2</sub>A₂) = (8.854×10<sup>−12</sup>/0.02)(2×5×10<sup>−4</sup> + 4×15×10<sup>−4</sup>) = <b>3.10 pF</b>。</li>
+            <li><b>(a) 上下電極</b>：左右兩塊並排、同電壓 → 並聯；電力線走高度 → d = 2 cm。<br>A₁ = 1×5 = 5×10<sup>−4</sup> m²、A₂ = 3×5 = 15×10<sup>−4</sup> m²。<br>C = (ε₀/d)(ε<sub>r1</sub>A₁ + ε<sub>r2</sub>A₂) = (8.854×10<sup>−12</sup>/0.02)(2×5+4×15)×10<sup>−4</sup> = <b>3.10 pF</b>。<span class="w">電極在上下 → 兩塊的電壓相同 → 並聯相加；d 是高度 2 cm。</span></li>
+            <li><b>(b) 前後電極</b>：電力線走深度 → d = 5 cm；兩塊還是並聯，但截面換成 1×2 與 3×2。<br>A₁ = 1×2 = 2×10<sup>−4</sup> m²、A₂ = 3×2 = 6×10<sup>−4</sup> m²。<br>C = (ε₀/0.05)(2×2 + 4×6)×10<sup>−4</sup> = <b>0.496 pF</b>。<span class="w">電極在前面與後面（4×2 的面），場沿 5 cm 深度；兩塊共用同一組電極 → 並聯；d 變成 5 cm，面積變 1×2 與 3×2。</span></li>
+            <li><b>(c) 圓柱上下電極</b>：三層同心圓柱殼並聯（同電壓），電力線走高度 → d = 2 cm。<br>環面積：A₃ = π(0.002)² = 1.257×10<sup>−5</sup>；A₂ = π(0.004²−0.002²) = 3.770×10<sup>−5</sup>；A₁ = π(0.008²−0.004²) = 1.508×10<sup>−4</sup> m²。<br>C = (ε₀/0.02)[2A₃ + 4A₂ + 8A₁] = 0.011 + 0.067 + 0.534 = <b>0.612 pF</b>。<span class="w">每一層都是「上下電極夾一層介電」的平行板電容；三層並聯。面積是環面積 π(r<sub>out</sub>²−r<sub>in</sub>²)，最內層是圓盤 πr₁²。</span></li>
           </ol>
           <div class="pfig">
-            <svg viewBox="0 0 250 190">
-              <path d="M30 84 L160 84 L214 58 L84 58 Z" fill="#eef2ff" stroke="#2557c7"/>
-              <path d="M30 84 L30 120 L160 120 L160 84" fill="#eef2ff" stroke="#2557c7"/>
-              <path d="M160 84 L214 58 L214 94 L160 120" fill="#eef2ff" stroke="#2557c7"/>
-              <line x1="72" y1="84" x2="72" y2="120" stroke="#2557c7"/>
-              <line x1="72" y1="84" x2="120" y2="58" stroke="#2557c7"/>
-              <path d="M30 84 L160 84" stroke="#2557c7" stroke-width="4"/>
-              <path d="M30 84 L84 58" stroke="#0d6b64" stroke-width="3" opacity=".8"/>
-              <text x="34" y="140" font-size="10" fill="#2557c7" font-weight="700">εr=2｜1cm</text>
-              <text x="116" y="140" font-size="10" fill="#2557c7" font-weight="700">εr=4｜3cm</text>
-              <text x="158" y="176" font-size="10" fill="#5d6b85">d = 2 cm</text>
-              <text x="86" y="50" font-size="10" fill="#0d6b64">上板（電極）</text>
-              <text x="166" y="144" font-size="10" fill="#5d6b85">深 5 cm</text>
+            <svg viewBox="0 0 250 200">
+              <circle cx="104" cy="92" r="70" fill="#e9eefc" stroke="#2557c7"/>
+              <circle cx="104" cy="92" r="38" fill="#fdf3e2" stroke="#b7791f"/>
+              <circle cx="104" cy="92" r="18" fill="#e4f2f0" stroke="#0d6b64"/>
+              <text x="122" y="60" font-size="9.5" fill="#0d6b64" font-weight="700">ε3=2ε0</text>
+              <text x="122" y="102" font-size="9.5" fill="#b7791f" font-weight="700">ε2=4ε0</text>
+              <text x="122" y="140" font-size="9.5" fill="#2557c7" font-weight="700">ε1=8ε0</text>
+              <line x1="104" y1="92" x2="186" y2="46" stroke="#5d6b85" stroke-dasharray="3 3"/>
+              <text x="190" y="46" font-size="9" fill="#5d6b85">r3=8mm</text>
+              <line x1="104" y1="92" x2="150" y2="52" stroke="#5d6b85" stroke-dasharray="3 3"/>
+              <text x="154" y="56" font-size="9" fill="#5d6b85">r2=4mm</text>
+              <line x1="104" y1="92" x2="122" y2="84" stroke="#5d6b85" stroke-dasharray="3 3"/>
+              <text x="52" y="70" font-size="9" fill="#5d6b85">r1=2mm</text>
+              <text x="36" y="186" font-size="10" fill="#2557c7" font-weight="700">上視圖（三層同心）</text>
+              <text x="196" y="96" font-size="10" fill="#5d6b85">d = 高</text>
+              <text x="196" y="110" font-size="10" fill="#5d6b85">2 cm</text>
             </svg>
           </div>
         </div>
-        <div class="ans"><b>ANSWER</b>C = 3.10 pF</div>
-        <div class="pit">⚠ 電極在上下＝並聯（同 V，C 相加）；在左右＝串聯（4.59 的問法）。A 是「1×5」與「3×5」不是 4×5。</div>
+        <div class="ans"><b>ANSWER</b>(a) 3.10 pF　(b) 0.496 pF　(c) 0.612 pF</div>
+        <div class="pit">⚠ (b) 的 d 是深度 5 cm（不是高度 2 cm），面積是 1×2 與 3×2（不是 1×5）；(c) 三層同心圓柱是並聯，面積用環面積 π(r<sub>out</sub>²−r<sub>in</sub>²)。</div>
       </div>
     </article>
 
